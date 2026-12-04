@@ -1,7 +1,7 @@
 {
-  "name": "Abastecimento - Agro Lazarini",
+  "name": "Abastecimento e Manutenção - Agro Lazarini",
   "short_name": "Abastecimento",
-  "description": "Controle de abastecimento de máquinas e veículos - Agro Lazarini",
+  "description": "Abastecimento e Manutenção - Agro Lazarini",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Abastecimento — Agro Lazarini</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2D6A4F">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Abastecimento">
+<script>
+var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9].[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();
+</script>
+<style>
+:root{
+  --verde:#2D6A4F;--verde-cl:#40916C;--verde-bg:#D8F3DC;--verde-tx:#1B4332;
+  --ouro:#E9C46A;--tx:#1C1C1C;--tx2:#5C5C5C;--tx3:#9C9C9C;
+  --bg:#F5F4F0;--sf:#fff;--bd:#E0DED8;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+
+/* Header */
+.header{background:var(--verde);padding:12px 20px 10px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:50}
+.header-logo{height:44px;width:auto;background:#fff;border-radius:6px;padding:3px 6px;flex-shrink:0}
+.header-text{flex:1}
+.header-text h1{font-size:15px;font-weight:700;color:#fff;letter-spacing:.03em}
+.header-text p{font-size:11px;color:rgba(255,255,255,.7);margin-top:1px}
+
+/* Navegação principal por abas */
+.main-tabs{display:flex;background:var(--sf);border-bottom:2px solid var(--bd);position:sticky;top:68px;z-index:40}
+.main-tab{flex:1;padding:11px 4px;font-size:12px;font-weight:600;background:none;border:none;cursor:pointer;color:var(--tx3);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:5px}
+.main-tab.active{color:var(--verde);border-bottom-color:var(--verde)}
+.main-tab span{font-size:15px}
+
+/* Conteúdo das abas principais */
+.tab-content{display:none}
+.tab-content.active{display:block}
+
+/* Steps */
+.steps{display:flex;justify-content:center;gap:0;padding:14px 20px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.step{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--tx3)}
+.step.active{color:var(--verde);font-weight:600}
+.step.done{color:var(--verde-cl)}
+.step-num{width:20px;height:20px;border-radius:50%;background:var(--bd);color:var(--tx3);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.step.active .step-num{background:var(--verde);color:#fff}
+.step.done .step-num{background:var(--verde-cl);color:#fff}
+.step-line{width:20px;height:1px;background:var(--bd);margin:0 4px}
+
+/* Pages formulário */
+.page{display:none;padding:20px;max-width:480px;margin:0 auto;animation:fadeIn .2s}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Campos */
+.card{background:var(--sf);border-radius:var(--r);border:1px solid var(--bd);padding:18px;margin-bottom:14px}
+.field-label{font-size:12px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:block}
+.field-label .req{color:#e74c3c;margin-left:2px}
+
+/* Opções radio */
+.options{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:11px 14px;border:1.5px solid var(--bd);border-radius:8px;cursor:pointer;transition:all .15s;background:var(--sf)}
+.opt:hover{border-color:var(--verde-cl);background:var(--verde-bg)}
+.opt.selected{border-color:var(--verde);background:var(--verde-bg)}
+.opt input[type=radio]{display:none}
+.opt-circle{width:18px;height:18px;border-radius:50%;border:2px solid var(--bd);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.opt.selected .opt-circle{border-color:var(--verde);background:var(--verde)}
+.opt.selected .opt-circle::after{content:'';width:7px;height:7px;border-radius:50%;background:#fff}
+.opt-label{font-size:13px;font-weight:500}
+
+/* Grid 2 colunas para tipos */
+.opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts-grid .opt{flex-direction:column;text-align:center;padding:14px 8px;gap:6px}
+.opts-grid .opt-icon{font-size:22px}
+.opts-grid .opt-label{font-size:11px;font-weight:600}
+
+/* Inputs */
+.inp{width:100%;padding:12px 14px;font-size:14px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;transition:border .15s}
+.inp:focus{border-color:var(--verde)}
+.inp-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Botões */
+.btn-wrap{display:flex;gap:10px;margin-top:6px}
+.btn{flex:1;padding:14px;font-size:14px;font-weight:600;border:none;border-radius:10px;cursor:pointer;transition:all .15s;font-family:inherit}
+.btn-back{background:var(--sf);border:1.5px solid var(--bd);color:var(--tx2)}
+.btn-back:hover{background:var(--bg)}
+.btn-next{background:var(--verde);color:#fff}
+.btn-next:hover{background:var(--verde-cl)}
+.btn-next:disabled{background:var(--bd);color:var(--tx3);cursor:not-allowed}
+.btn-submit{background:var(--ouro);color:#1a1a00;font-size:15px}
+.btn-submit:hover{background:#d4a830}
+
+/* Resumo */
+.resumo-item{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--bd);gap:10px}
+.resumo-item:last-child{border-bottom:none}
+.resumo-label{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;flex-shrink:0}
+.resumo-val{font-size:13px;font-weight:600;color:var(--tx);text-align:right}
+
+/* Sucesso */
+.success{text-align:center;padding:30px 20px}
+.success-icon{font-size:56px;margin-bottom:14px}
+.success h2{font-size:20px;font-weight:700;color:var(--verde);margin-bottom:6px}
+.success p{font-size:13px;color:var(--tx2);margin-bottom:20px;line-height:1.6}
+.btn-novo{background:var(--verde);color:#fff;border:none;padding:14px 28px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* ====== ABA HISTÓRICO ====== */
+.hist-wrapper{max-width:480px;margin:0 auto;padding:16px 16px 80px}
+.hist-toolbar{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:12px}
+.search-inp{width:100%;padding:9px 12px;font-size:12px;border:1.5px solid var(--bd);border-radius:8px;background:var(--sf);color:var(--tx);outline:none;font-family:inherit;margin-bottom:8px}
+.search-inp:focus{border-color:var(--verde)}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap}
+.filter-select{flex:1;min-width:100px;padding:7px 10px;font-size:11px;border:1px solid var(--bd);border-radius:7px;background:var(--sf);color:var(--tx);font-family:inherit}
+.hist-count{font-size:11px;color:var(--tx3);margin:6px 0 10px}
+
+.hist-item{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:13px;margin-bottom:8px;position:relative}
+.hist-top{font-weight:600;font-size:13px;margin-bottom:4px;color:var(--verde)}
+.hist-det{color:var(--tx2);line-height:1.7;font-size:12px}
+.hist-actions{display:flex;gap:6px;margin-top:8px}
+.btn-edit{font-size:11px;font-weight:600;background:var(--verde-bg);color:var(--verde-tx);border:1px solid var(--verde-cl);border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.btn-edit:hover{background:var(--verde);color:#fff}
+.btn-del{font-size:11px;font-weight:600;background:#FFF0F0;color:#c0392b;border:1px solid #FFCCCC;border-radius:6px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.btn-del:hover{background:#c0392b;color:#fff}
+
+/* FAB novo abastecimento */
+.fab{position:fixed;bottom:24px;right:20px;background:var(--ouro);color:#1a1a00;border:none;width:56px;height:56px;border-radius:50%;font-size:28px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:100;display:flex;align-items:center;justify-content:center;font-weight:700;transition:transform .15s}
+.fab:hover{transform:scale(1.07)}
+
+/* Modal edição */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;align-items:flex-end;justify-content:center}
+.modal-bg.open{display:flex}
+.modal{background:var(--sf);border-radius:16px 16px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:20px}
+.modal h3{font-size:15px;font-weight:700;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--tx3);padding:0}
+.modal-field{margin-bottom:12px}
+.modal-field label{display:block;font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.btn-save{width:100%;padding:14px;font-size:14px;font-weight:700;background:var(--verde);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;margin-top:8px}
+.btn-save:hover{background:var(--verde-cl)}
+
+/* ====== ABA ANÁLISE ====== */
+.painel-wrapper{max-width:480px;margin:0 auto;padding:16px}
+.painel-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.filter-row-painel{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+
+/* Exportação */
+.export-section{background:var(--sf);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:12px}
+.export-section-title{font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.export-option{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:8px;margin-bottom:8px;cursor:pointer;transition:all .15s}
+.export-option:hover{border-color:var(--verde-cl);background:var(--verde-bg)}
+.export-option input[type=checkbox]{width:16px;height:16px;accent-color:var(--verde);cursor:pointer;flex-shrink:0}
+.export-option-label{font-size:12px;font-weight:500}
+.export-option-desc{font-size:10px;color:var(--tx3);margin-top:1px}
+.btn-export-full{width:100%;padding:13px;font-size:14px;font-weight:700;background:var(--verde);color:#fff;border:none;border-radius:10px;cursor:pointer;font-family:inherit;margin-top:4px;transition:background .15s}
+.btn-export-full:hover{background:var(--verde-cl)}
+.btn-export-full.ouro{background:var(--ouro);color:#1a1a00}
+.btn-export-full.ouro:hover{background:#d4a830}
+.export-filter-tag{display:inline-flex;align-items:center;gap:4px;background:var(--verde-bg);color:var(--verde-tx);padding:3px 8px;border-radius:99px;font-size:10px;font-weight:600;margin:2px 2px 6px}
+
+/* QR */
+.qr-wrap{text-align:center;padding:10px 0 20px}
+#qrcode{display:inline-block;padding:12px;background:#fff;border-radius:8px;border:1px solid var(--bd)}
+.qr-hint{font-size:11px;color:var(--tx3);margin-top:10px}
+
+/* Sub-abas análise */
+.sub-tab-bar{display:flex;gap:0;border-bottom:2px solid var(--bd);margin-bottom:14px}
+.sub-tab-btn{flex:1;padding:9px 4px;font-size:12px;font-weight:600;background:none;border:none;cursor:pointer;color:var(--tx3);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;font-family:inherit}
+.sub-tab-btn.active{color:var(--verde);border-bottom-color:var(--verde)}
+
+/* Checkbox multi-seleção talhão */
+.opt-check{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--bd);border-radius:9px;margin-bottom:7px;cursor:pointer;background:var(--sf);transition:all .15s;-webkit-tap-highlight-color:transparent}
+.opt-check.selected{background:var(--verde-bg);border-color:var(--verde)}
+.opt-check-box{width:18px;height:18px;border-radius:5px;border:2px solid var(--bd);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:12px;background:#fff;transition:all .15s}
+.opt-check.selected .opt-check-box{background:var(--verde);border-color:var(--verde);color:#fff}
+
+/* PDF / Impressão */
+@media print {
+  body * { visibility: hidden; }
+  #print-area, #print-area * { visibility: visible; }
+  #print-area {
+    position: absolute; top: 0; left: 0;
+    width: 100%; padding: 20px;
+    font-size: 13pt;
+  }
+  .painel-stats {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .card {
+    page-break-inside: avoid;
+    border: 1px solid #ccc !important;
+    padding: 14px !important;
+    margin-bottom: 16px !important;
+    border-radius: 8px !important;
+  }
+  canvas { max-width: 100% !important; }
+  .print-header { display: block !important; }
+  /* Barras de progresso ficam visíveis */
+  [style*="border-radius:99px"] { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { margin: 15mm; size: A4 portrait; }
+}
+.print-header { display: none; }
+
+/* ====== LAYOUT RESPONSIVO: COMPUTADOR ====== */
+@media screen and (min-width:860px){
+  .main-tabs{justify-content:center}
+  .main-tab{max-width:220px}
+  .page{max-width:680px;padding:28px 24px}
+  .hist-wrapper,.painel-wrapper{max-width:1180px;padding:24px 32px 80px}
+  .cfg-wrap{max-width:820px !important;padding:24px 16px !important}
+  #hist-lista-main{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px;align-items:start}
+  #hist-lista-main .hist-item{margin-bottom:0}
+  .hist-toolbar .search-inp{max-width:520px}
+  .painel-stats{grid-template-columns:repeat(4,1fr)}
+  #print-area{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #print-area>.print-header,#print-area>.painel-stats,#print-area>#painel-lista,#print-area>#painel-custo{grid-column:1/-1}
+  #print-area>.card{margin-bottom:0 !important}
+  #subtab-content-exportar,#subtab-content-qr{max-width:680px;margin:0 auto}
+  .modal-bg{align-items:center}
+  .modal{border-radius:16px;max-width:560px}
+  .fab{right:max(24px,calc((100vw - 1180px)/2 + 24px))}
+}
+/* ====== LAYOUT RESPONSIVO: CELULAR PEQUENO ====== */
+@media screen and (max-width:380px){
+  .page{padding:14px}
+  .hist-wrapper,.painel-wrapper{padding:12px 10px 80px}
+  .painel-stats{gap:6px}
+}
+</style>
+<style>.btn-inicio{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:22px;font-weight:700;flex-shrink:0;line-height:1}.btn-inicio:active{background:rgba(255,255,255,.3)}</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <a class="btn-inicio" href="./" title="Voltar ao início" aria-label="Início">‹</a>
+  <img class="header-logo" src="logo.jpg" alt="Agro Lazarini">
+  <div class="header-text">
+    <h1>Controle de Abastecimento</h1>
+    <p>Agro Lazarini</p>
+  </div>
+</div>
+
+<div id="alerta-estoque" style="display:none"></div>
+
+<!-- ABAS PRINCIPAIS -->
+<div class="main-tabs">
+  <button class="main-tab" id="maintab-historico" onclick="trocarMainTab('historico')">
+    <span>📋</span> Histórico
+  </button>
+  <button class="main-tab active" id="maintab-novo" onclick="trocarMainTab('novo')">
+    <span>➕</span> Novo
+  </button>
+  <button class="main-tab" id="maintab-analise" onclick="trocarMainTab('analise')">
+    <span>📊</span> Análise
+  </button>
+  <button class="main-tab" id="maintab-config" onclick="trocarMainTab('config')">
+    <span>⚙️</span> Config
+  </button>
+</div>
+
+<!-- ═══════ ABA: HISTÓRICO ═══════ -->
+<div class="tab-content" id="tabcontent-historico">
+  <div class="hist-wrapper">
+    <div class="hist-toolbar">
+      <input class="search-inp" type="search" id="hist-busca" placeholder="🔍 Buscar bem, operação, responsável..." oninput="renderHistoricoMain()">
+      <div class="filter-row" style="flex-wrap:wrap;gap:6px;align-items:center">
+        <select class="filter-select" id="hist-fil-fazenda" onchange="renderHistoricoMain()">
+          <option value="">Todas as fazendas</option>
+        </select>
+        <select class="filter-select" id="hist-fil-tipo" onchange="renderHistoricoMain()">
+          <option value="">Todos os tipos</option>
+          <option>TRATOR</option>
+          <option>COLHEITADEIRA</option>
+          <option>PULVERIZADOR</option>
+          <option>CAMINHONETE</option>
+          <option>CAMINHÃO</option>
+          <option>COMBOIO</option>
+          <option>MOTOCICLETA</option>
+          <option>CARRETINHA DE DIESEL</option>
+        </select>
+        <div style="display:flex;align-items:center;gap:4px;flex:1;min-width:200px">
+          <input class="filter-select" type="date" id="hist-data-ini" onchange="renderHistoricoMain()" style="flex:1">
+          <span style="font-size:11px;color:var(--tx3)">até</span>
+          <input class="filter-select" type="date" id="hist-data-fim" onchange="renderHistoricoMain()" style="flex:1">
+        </div>
+      </div>
+    </div>
+    <div class="hist-count" id="hist-count-main"></div>
+    <div id="hist-lista-main"></div>
+  </div>
+
+  <!-- FAB -->
+  <button class="fab" onclick="trocarMainTab('novo')" title="Novo abastecimento">+</button>
+</div>
+
+<!-- ═══════ ABA: NOVO ABASTECIMENTO ═══════ -->
+<div class="tab-content active" id="tabcontent-novo">
+  <!-- Steps bar -->
+  <div class="steps" id="steps-bar"></div>
+
+  <!-- PG 1: Fazenda + Data + Responsável -->
+  <div class="page active" id="pg1">
+    <div class="card">
+      <span class="field-label">Fazenda <span class="req">*</span></span>
+      <div class="options" id="opts-fazenda"></div>
+    </div>
+    <div class="card">
+      <span class="field-label">Data <span class="req">*</span></span>
+      <input class="inp" type="date" id="data" onchange="form.data=this.value">
+      <span class="field-label" style="margin-top:14px">Responsável <span class="req">*</span></span>
+      <input class="inp" type="text" id="responsavel" placeholder="Nome do responsável" oninput="form.responsavel=this.value">
+    </div>
+    <div class="btn-wrap"><button class="btn btn-next" onclick="irPara(2)">Próximo →</button></div>
+  </div>
+  <!-- PG 2: Tipo de bem -->
+  <div class="page" id="pg2">
+    <div class="card">
+      <span class="field-label">Tipo de bem <span class="req">*</span></span>
+      <div class="opts-grid" id="opts-tipo">
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="TRATOR"><div class="opt-circle"></div><div class="opt-icon">🚜</div><span class="opt-label">TRATOR</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="COLHEITADEIRA"><div class="opt-circle"></div><div class="opt-icon">🌾</div><span class="opt-label">COLHEITADEIRA</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="PULVERIZADOR"><div class="opt-circle"></div><div class="opt-icon">💧</div><span class="opt-label">PULVERIZADOR</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="CAMINHONETE"><div class="opt-circle"></div><div class="opt-icon">🚙</div><span class="opt-label">CAMINHONETE</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="CAMINHÃO"><div class="opt-circle"></div><div class="opt-icon">🚛</div><span class="opt-label">CAMINHÃO</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="COMBOIO"><div class="opt-circle"></div><div class="opt-icon">⛽</div><span class="opt-label">COMBOIO</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="CARRETINHA DE DIESEL"><div class="opt-circle"></div><div class="opt-icon">🛢️</div><span class="opt-label">CARRETINHA</span></label>
+        <label class="opt" onclick="sel(this,'tipo')"><input type="radio" name="tipo" value="TERCEIROS"><div class="opt-circle"></div><div class="opt-icon">🤝</div><span class="opt-label">TERCEIROS</span></label>
+      </div>
+    </div>
+    <div class="btn-wrap">
+      <button class="btn btn-back" onclick="irPara(1)">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- PG 3: Bem específico -->
+  <div class="page" id="pg3">
+    <div class="card">
+      <span class="field-label" id="lbl-bem">Qual bem? <span class="req">*</span></span>
+      <div class="options" id="opts-bem"></div>
+      <input class="inp" type="text" id="bem-terceiros" placeholder="Ex: TRATOR CONTRATADO JOÃO SILVA" style="display:none;margin-top:10px" oninput="form.bem=this.value">
+    </div>
+    <div class="btn-wrap">
+      <button class="btn btn-back" onclick="irPara(2)">← Voltar</button>
+      <button class="btn btn-next" id="btn-terceiros-next" onclick="irPara(4)" style="display:none">Próximo →</button>
+    </div>
+  </div>
+
+  <!-- PG 4: Detalhes -->
+  <div class="page" id="pg4">
+    <div class="card">
+      <span class="field-label">Operação <span class="req">*</span></span>
+      <div class="opts-grid" id="opts-operacao"></div>
+    </div>
+    <div class="card" id="card-talhao" style="display:none">
+      <span class="field-label">Talhão <span style="color:var(--tx3);font-weight:400;font-size:10.5px">(opcional)</span></span>
+      <div class="options" id="opts-talhao"></div>
+    </div>
+    <div class="card">
+      <span class="field-label" id="lbl-hodhor">Horímetro / Hodômetro <span class="req" id="req-hodhor">*</span></span>
+      <input class="inp" type="number" id="hodhor" placeholder="Leitura atual">
+      <span class="field-label" style="margin-top:14px">Litros abastecidos <span class="req">*</span></span>
+      <input class="inp" type="number" id="litros" placeholder="0.0" step="0.1" min="0">
+    </div>
+    <div class="btn-wrap">
+      <button class="btn btn-back" onclick="irPara(3)">← Voltar</button>
+      <button class="btn btn-next" onclick="irPara(5)">Revisar →</button>
+    </div>
+  </div>
+
+  <!-- PG 5: Resumo -->
+  <div class="page" id="pg5">
+    <div class="card">
+      <span class="field-label">Resumo do abastecimento</span>
+      <div id="resumo"></div>
+    </div>
+    <div class="btn-wrap">
+      <button class="btn btn-back" onclick="irPara(4)">← Corrigir</button>
+      <button class="btn btn-submit" onclick="enviar()">✔ Confirmar</button>
+    </div>
+  </div>
+
+  <!-- PG 6: Sucesso -->
+  <div class="page" id="pg6">
+    <div class="success">
+      <div class="success-icon">✅</div>
+      <h2>Registrado!</h2>
+      <p>Abastecimento salvo com sucesso.</p>
+      <button class="btn-novo" onclick="novoRegistro()">+ Novo abastecimento</button>
+      <br><br>
+      <button class="btn-novo" style="background:var(--sf);color:var(--verde);border:2px solid var(--verde)" onclick="trocarMainTab('historico')">Ver histórico</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ABA: ANÁLISE ═══════ -->
+<div class="tab-content" id="tabcontent-analise">
+  <div class="painel-wrapper">
+    <!-- Sub-abas -->
+    <div class="sub-tab-bar">
+      <button class="sub-tab-btn active" id="subtab-painel" onclick="trocarSubTab('painel')">📈 Análise</button>
+      <button class="sub-tab-btn" id="subtab-exportar" onclick="trocarSubTab('exportar')">📤 Exportar</button>
+      <button class="sub-tab-btn" id="subtab-qr" onclick="trocarSubTab('qr')">📱 QR Code</button>
+    </div>
+    <div style="text-align:right;padding:8px 16px 0">
+      <span style="font-size:11px;color:var(--tx3);cursor:pointer;text-decoration:underline" onclick="alterarSenha()">🔒 Alterar senha de acesso</span>
+    </div>
+
+    <!-- Painel -->
+    <div id="subtab-content-painel">
+      <div class="filter-row-painel" style="display:flex;justify-content:space-between;align-items:center">
+        <select class="filter-select" id="painel-fazenda" onchange="renderPainel()" style="flex:1;margin-right:8px">
+          <option value="">Todas as fazendas</option>
+        </select>
+        <button onclick="exportarPDF()" style="background:var(--verde);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap">📄 PDF</button>
+      </div>
+      <select class="filter-select" id="painel-bem" onchange="renderPainel()" style="width:100%;margin-bottom:10px">
+        <option value="">🔎 Filtrar por bem (ex.: TRATOR 165)</option>
+      </select>
+      <div class="inp-row" style="margin-bottom:12px">
+        <div>
+          <label style="font-size:10px;color:var(--tx3);margin-bottom:3px;display:block">DE</label>
+          <input class="inp" type="date" id="painel-data-ini" onchange="renderPainel()">
+        </div>
+        <div>
+          <label style="font-size:10px;color:var(--tx3);margin-bottom:3px;display:block">ATÉ</label>
+          <input class="inp" type="date" id="painel-data-fim" onchange="renderPainel()">
+        </div>
+      </div>
+      <div id="print-area">
+        <div class="print-header" style="margin-bottom:16px;border-bottom:2px solid var(--verde);padding-bottom:10px">
+          <div style="font-size:16px;font-weight:700;color:var(--verde)">Agro Lazarini — Análise de Abastecimento</div>
+          <div style="font-size:11px;color:var(--tx3)" id="print-subtitulo"></div>
+        </div>
+        <div class="painel-stats" id="painel-stats"></div>
+        <div class="card" id="painel-custo" style="margin-bottom:12px"></div>
+        <div class="card" id="painel-tipo" style="margin-bottom:12px"></div>
+        <div class="card" id="painel-talhao" style="margin-bottom:12px"></div>
+        <div class="card" id="painel-op" style="margin-bottom:12px"></div>
+        <div class="card" id="painel-lista"></div>
+      </div>
+    </div>
+
+    <!-- Exportar -->
+    <div id="subtab-content-exportar" style="display:none">
+      <div class="export-section">
+        <div class="export-section-title">Filtros de exportação</div>
+        <div class="filter-row" style="margin-bottom:8px">
+          <select class="filter-select" id="exp-fil-fazenda" onchange="atualizarTagsExport()">
+            <option value="">Todas as fazendas</option>
+          </select>
+        </div>
+        <div class="inp-row" style="margin-bottom:6px">
+          <div>
+            <label style="font-size:10px;color:var(--tx3);margin-bottom:3px;display:block">DE</label>
+            <input class="inp" type="date" id="exp-data-ini" onchange="atualizarTagsExport()">
+          </div>
+          <div>
+            <label style="font-size:10px;color:var(--tx3);margin-bottom:3px;display:block">ATÉ</label>
+            <input class="inp" type="date" id="exp-data-fim" onchange="atualizarTagsExport()">
+          </div>
+        </div>
+        <div id="exp-tags"></div>
+        <div class="hist-count" id="exp-count"></div>
+      </div>
+      <div class="export-section">
+        <div class="export-section-title">Formato do arquivo</div>
+        <p style="font-size:11px;color:var(--tx2);line-height:1.5;margin:0">O arquivo é baixado no formato <strong>.xls</strong> (Excel). Ao abrir, você verá uma tabela já formatada com cabeçalho colorido, linhas alternadas e linha de total no final — pronto para usar.</p>
+      </div>
+      <button class="btn-export-full" onclick="exportarCSVFiltrado()">⬇ Baixar Excel (.xls)</button>
+    </div>
+
+    <!-- QR -->
+    <div id="subtab-content-qr" style="display:none">
+      <div class="qr-wrap">
+        <div id="qrcode"></div>
+        <div class="qr-hint">Escaneie para abrir este arquivo</div>
+        <p id="qr-url" style="font-size:10px;color:var(--tx3);word-break:break-all;margin-top:6px"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ABA: CONFIG ═══════ -->
+<div class="tab-content" id="tabcontent-config">
+  <div class="cfg-wrap" style="padding:16px;max-width:480px;margin:0 auto">
+    <p style="font-size:12px;color:var(--tx2);margin-bottom:14px">
+      Aqui você edita as listas usadas no formulário (fazendas, safras, operações e bens) sem precisar editar o código.
+      Use isso quando comprar/vender equipamento, abrir nova safra, etc.
+    </p>
+
+
+    <div class="card" style="background:#FFF8E1;border-color:#FFD54F">
+      <span class="field-label">⛽ Estoque de diesel por fazenda</span>
+      <div id="estoque-saldos" style="margin:8px 0 12px"></div>
+      <div style="font-size:12px;font-weight:600;margin-bottom:6px">Registrar movimento</div>
+      <select class="filter-select" id="est-fazenda" style="width:100%;margin-bottom:6px"></select>
+      <select class="filter-select" id="est-tipo" style="width:100%;margin-bottom:6px" onchange="atualizarCamposNF()">
+        <option value="entrada">Entrada (compra de diesel)</option>
+        <option value="inicial">Saldo inicial (contagem do tanque)</option>
+        <option value="ajuste">Ajuste (+ ou −)</option>
+      </select>
+      <div style="display:flex;gap:6px;margin-bottom:6px">
+        <input class="inp" type="date" id="est-data" style="flex:1">
+        <input class="inp" type="number" inputmode="decimal" step="any" id="est-litros" placeholder="Litros" style="flex:1" oninput="atualizarPrecoNF()">
+      </div>
+      <div id="est-nf-box">
+        <div style="display:flex;gap:6px;margin-bottom:6px">
+          <input class="inp" type="text" id="est-nf" placeholder="Nº da nota fiscal" style="flex:1">
+          <input class="inp" type="number" inputmode="decimal" step="0.01" id="est-valor" placeholder="Valor total da nota (R$)" style="flex:1" oninput="atualizarPrecoNF()">
+        </div>
+        <input class="inp" type="text" id="est-fornecedor" placeholder="Fornecedor / posto" style="width:100%;margin-bottom:4px">
+        <div id="est-preco" style="font-size:12px;color:var(--verde);font-weight:600;margin-bottom:6px;min-height:16px"></div>
+      </div>
+      <input class="inp" type="text" id="est-resp" placeholder="Quem registrou" style="width:100%;margin-bottom:6px">
+      <input class="inp" type="text" id="est-obs" placeholder="Observação (opcional)" style="width:100%;margin-bottom:8px">
+      <button class="btn-novo" style="font-size:13px;padding:9px 16px" onclick="adicionarEstoque()">+ Registrar</button>
+      <div style="font-size:12px;font-weight:600;margin:14px 0 6px">Últimos movimentos</div>
+      <div id="estoque-lista"></div>
+      <p style="font-size:11px;color:var(--tx3);margin-top:8px">O saldo = entradas − litros dos abastecimentos da fazenda a partir da data do primeiro lançamento. Alerta abaixo de 500 L.</p>
+      <p style="font-size:11px;color:var(--tx3);margin-top:4px">💰 Custo: cada compra com valor da nota entra no <b>custo médio do tanque</b> da fazenda. Cada abastecimento custa os litros × o custo médio do tanque naquele dia. Fazenda sem nenhuma nota usa o preço médio de todas as compras.</p>
+    </div>
+
+    <div class="card" style="background:#E8F4FB;border-color:#90CAF9">
+      <span class="field-label">🔄 Sincronização Online</span>
+      <p id="sync-status" style="font-size:12px;color:var(--tx2);margin:6px 0 10px">⚪ Verificando...</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-novo" style="font-size:12px;padding:8px 14px" onclick="configurarSync()">⚙️ Configurar</button>
+        <button class="btn-novo" style="font-size:12px;padding:8px 14px;background:var(--sf);color:var(--verde);border:1.5px solid var(--verde)" onclick="sincronizarPendentes()">↻ Sincronizar agora</button>
+        <button class="btn-novo" style="font-size:12px;padding:8px 14px;background:var(--sf);color:var(--tx2);border:1.5px solid var(--bd)" onclick="forcarSyncConfig()">⬆ Enviar Config</button>
+        <button class="btn-novo" style="font-size:12px;padding:8px 14px;background:#fff0f0;color:#c0392b;border:1.5px solid #e74c3c" onclick="limparHistoricoLocal()">🗑 Limpar histórico local</button>
+      </div>
+      <p style="font-size:10px;color:var(--tx3);margin-top:10px">Configure uma única vez (cole as credenciais do Firebase). Depois disso, todos os aparelhos com esse mesmo código compartilham o histórico automaticamente — mesmo offline, fica guardado e envia quando voltar a internet.</p>
+    </div>
+
+    <div class="card">
+      <span class="field-label">O que deseja editar?</span>
+      <select class="filter-select" id="config-tipo" onchange="renderConfigItens()" style="width:100%"></select>
+    </div>
+
+    <div class="card">
+      <span class="field-label" id="config-lista-titulo">Itens</span>
+      <div id="config-lista-bens"></div>
+      <div id="config-add-normal" style="display:flex;gap:8px;margin-top:10px">
+        <input class="inp" type="text" id="config-novo-bem" placeholder="Novo item" style="flex:1" onkeydown="if(event.key==='Enter')adicionarItemConfig()">
+        <button class="btn-novo" style="padding:0 16px;font-size:13px" onclick="adicionarItemConfig()">+ Add</button>
+      </div>
+      <div id="config-add-talhao" style="display:none;margin-top:10px">
+        <div style="display:flex;gap:8px;margin-bottom:6px">
+          <input class="inp" type="text" id="config-talhao-nome" placeholder="Nome do talhão (ex: Talhão 5)" style="flex:2">
+          <input class="inp" type="number" id="config-talhao-area" placeholder="Área (ha)" style="flex:1;min-width:80px" min="0" step="0.1">
+        </div>
+        <button class="btn-novo" style="width:100%;font-size:13px" onclick="adicionarItemConfig()">+ Adicionar talhão</button>
+      </div>
+    </div>
+
+    <div class="card" style="background:#FFF8E1;border-color:var(--ouro)">
+      <span class="field-label">⚠️ Restaurar padrão</span>
+      <p style="font-size:11px;color:var(--tx2);margin-bottom:10px">Volta esta lista para a configuração original (perde as alterações).</p>
+      <button class="btn-novo" style="background:#fff;color:#c0392b;border:1.5px solid #c0392b;font-size:12px;padding:8px 14px" onclick="restaurarItensConfig()">Restaurar lista</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- MODAL: SENHA DE ACESSO -->
+<div class="modal-bg" id="modal-senha">
+  <div class="modal" style="padding-bottom:24px">
+    <h3>🔒 Acesso restrito <button class="modal-close" onclick="fecharSenha()">✕</button></h3>
+    <p style="font-size:12px;color:var(--tx2);margin-bottom:14px">Digite a senha para acessar esta área.</p>
+    <div class="modal-field">
+      <label>Senha</label>
+      <input class="inp" type="password" id="senha-input" autocomplete="off" onkeydown="if(event.key==='Enter')validarSenha()">
+    </div>
+    <p id="senha-erro" style="font-size:11px;color:#e74c3c;display:none;margin-bottom:8px">Senha incorreta. Tente novamente.</p>
+    <button class="btn-novo" style="width:100%;border-radius:8px;padding:12px" onclick="validarSenha()">Entrar</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="modal-edit">
+  <div class="modal">
+    <h3>Editar registro <button class="modal-close" onclick="fecharEdicao()">✕</button></h3>
+    <input type="hidden" id="edit-id">
+    <div class="modal-field">
+      <label>Data</label>
+      <input class="inp" type="date" id="edit-data">
+    </div>
+    <div class="modal-field">
+      <label>Fazenda</label>
+      <select class="inp" id="edit-fazenda" onchange="atualizarTalhoesEdicao()"></select>
+    </div>
+    <div class="modal-field">
+      <label>Talhão</label>
+      <select class="inp" id="edit-talhao"></select>
+    </div>
+    <div class="modal-field">
+      <label>Safra</label>
+      <input class="inp" type="text" id="edit-safra" placeholder="Ex: 25/26">
+    </div>
+    <div class="modal-field">
+      <label>Tipo de Bem</label>
+      <select class="inp" id="edit-tipo" onchange="atualizarBensEdicao()">
+        <option>TRATOR</option><option>COLHEITADEIRA</option><option>PULVERIZADOR</option>
+        <option>CAMINHONETE</option><option>CAMINHÃO</option><option>COMBOIO</option>
+        <option>MOTOCICLETA</option><option>CARRETINHA DE DIESEL</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Bem</label>
+      <select class="inp" id="edit-bem"></select>
+    </div>
+    <div class="modal-field">
+      <label>Operação</label>
+      <input class="inp" type="text" id="edit-operacao" placeholder="Ex: Plantio, Colheita..." list="edit-ops-sugestoes">
+      <datalist id="edit-ops-sugestoes"></datalist>
+    </div>
+    <div class="modal-field">
+      <label id="edit-lbl-hodhor">Horímetro / Hodômetro</label>
+      <input class="inp" type="number" id="edit-hodhor">
+    </div>
+    <div class="modal-field">
+      <label>Litros</label>
+      <input class="inp" type="number" id="edit-litros" step="0.1" min="0">
+    </div>
+    <div class="modal-field">
+      <label>Responsável</label>
+      <input class="inp" type="text" id="edit-responsavel">
+    </div>
+    <button class="btn-save" onclick="salvarEdicao()">💾 Salvar alterações</button>
+  </div>
+</div>
+
+<script>
+// ══════════ DADOS ══════════
+const BENS_PADRAO = {
+  'TRATOR':['TRATOR VALTRA - BH 165','TRATOR JOHN DEERE - 5705','TRATOR NEW HOLLAND - TL75E','TRATOR JOHN DEERE - 6145J','TRATOR NEW HOLLAND - T6.110','TRATOR JOHN DEERE 6150J','TRATOR JOHN DEERE 165','TRATOR JOHN DEERE - 6 110J','TRATOR FORD - 7610','TRATOR MASSEY FERGUSSO - 650','TRATOR JOHN DEERE - 7230J - MINUANO','TRATOR MASSEY - 265 01','TRATOR MASSEY - 265 02','TRATOR VALTRA - 880','TRATOR JOHN DEERE - 7230J - SÃO JOSÉ','TRATOR JOHN DEERE - 6605'],
+  'COLHEITADEIRA':['COLHEDEIRA DE ALGODÃO JOHN DEERE - 9970 - 01','COLHEDEIRA DE ALGODÃO JOHN DEERE - CP770','COLHEDEIRA DE ALGODÃO JOHN DEERE - 9970 - 02','COLHEDEIRA DE GRÃOS JOHN DEERE - 9470','COLHEDEIRA DE GRÃOS JOHN DEERE - 770','COLHEDEIRA DE GRÃOS JOHN DEERE - S440 - 01','COLHEDEIRA DE GRÃOS CASE 2799','COLHEDEIRA DE GRÃOS JOHN DEERE - S440 - 02'],
+  'PULVERIZADOR':['PULVERIZADOR MICRON - COMBAT 600 GT 01','PULVERIZADOR MICRON - COMBAT 600 GT 02','PULVERIZADOR JACTO - UNIPORTE 3030','PULVERIZADOR COLUMBIA - CROSS 2000 L'],
+  'CAMINHONETE':['CAMINHONETE VW S2.0 16V TDI 4X4 - PLACA QBO0A50','CAMINHONETE TOYOTA - HILUX CDSRA4FD - PLACA SPC4E25','CAMINHONETE TOYOTA - HILUX CDSRA4FD - PLACA SPV8A08','CAMINHONETE TOYOTA - HILLUX CDSRXA4RD - PLACA SPN8I84','CAMINHONETE CHEVROLET D-20'],
+  'CAMINHÃO':['CAMINHÃO VW/11.180 DRC 4X2 - PLACA RAX0B87','CAMINHÃO SCANIA / R 440 A6X4 - PLACA NPP0403','CAMINHÃO SCANIA / R540 A6X4 - PLACA RR01C74','CAMINHÃO CAÇAMBA MERCEDES 1113'],
+  'COMBOIO':['COMBOIO 01','COMBOIO 02','COMBOIO 03'],
+  'MOTOCICLETA':['MOTOCICLETA HONDA CRF230','QUADRICICULO HONDA 450 4X4'],
+  'CARRETINHA DE DIESEL':['CARRETINHA DE DIESEL 01','CARRETINHA DE DIESEL 02'],
+};
+const BENS_VERSAO = 'v2-2026';
+let BENS = JSON.parse(localStorage.getItem('abast_bens')||'null') || JSON.parse(JSON.stringify(BENS_PADRAO));
+if(localStorage.getItem('abast_bens_versao')!==BENS_VERSAO){
+  BENS = JSON.parse(JSON.stringify(BENS_PADRAO));
+  localStorage.setItem('abast_bens_versao', BENS_VERSAO);
+  localStorage.setItem('abast_bens', JSON.stringify(BENS));
+}
+if(!localStorage.getItem('abast_bens')) localStorage.setItem('abast_bens', JSON.stringify(BENS));
+function salvarBens(){
+  localStorage.setItem('abast_bens', JSON.stringify(BENS));
+  const fn=()=>{ if(typeof window.salvarConfigRemoto==='function') window.salvarConfigRemoto('bens', BENS); else setTimeout(fn,1500); };
+  fn();
+}
+
+const LISTAS_PADRAO = {
+  fazendas: ['São José 1','São José 2','Minuano'],
+  safras: ['25/26','26/27','27/28'],
+  operacoes: ['Plantio','Colheita','Aplicação','Adubação','Preparo de Solo','Transporte','Manutenção','Particular'],
+};
+const LISTAS_VERSAO = 'v1-2026';
+let LISTAS = JSON.parse(localStorage.getItem('abast_listas')||'null') || JSON.parse(JSON.stringify(LISTAS_PADRAO));
+if(localStorage.getItem('abast_listas_versao')!==LISTAS_VERSAO){
+  LISTAS = JSON.parse(JSON.stringify(LISTAS_PADRAO));
+  localStorage.setItem('abast_listas_versao', LISTAS_VERSAO);
+  localStorage.setItem('abast_listas', JSON.stringify(LISTAS));
+}
+if(!localStorage.getItem('abast_listas')) localStorage.setItem('abast_listas', JSON.stringify(LISTAS));
+function salvarListas(){
+  localStorage.setItem('abast_listas', JSON.stringify(LISTAS));
+  const fn=()=>{ if(typeof window.salvarConfigRemoto==='function') window.salvarConfigRemoto('listas', LISTAS); else setTimeout(fn,1500); };
+  fn();
+}
+
+const TALHOES_PADRAO = {
+  'São José 1': [],
+  'São José 2': [],
+  'Minuano': [],
+};
+const NAO_SE_APLICA = 'Não se aplica';
+// Operações que exigem seleção de talhão
+const OPERACOES_COM_TALHAO = ['Plantio','Colheita','Aplicação','Adubação','Preparo de Solo','Transporte','Manutenção'];
+let TALHOES = JSON.parse(localStorage.getItem('abast_talhoes')||'null') || JSON.parse(JSON.stringify(TALHOES_PADRAO));
+function salvarTalhoes(){
+  localStorage.setItem('abast_talhoes', JSON.stringify(TALHOES));
+  const fn=()=>{ if(typeof window.salvarConfigRemoto==='function') window.salvarConfigRemoto('talhoes', TALHOES); else setTimeout(fn,1500); };
+  fn();
+}
+// Migração: talhão pode ser string (versão antiga) ou {nome, area} (nova). Converte automaticamente.
+(function migrarTalhoes(){
+  let mudou=false;
+  Object.keys(TALHOES).forEach(faz=>{
+    TALHOES[faz]=(TALHOES[faz]||[]).map(t=>{
+      if(typeof t==='string'){mudou=true; return {nome:t,area:''};}
+      return t;
+    });
+  });
+  if(mudou) salvarTalhoes();
+})();
+function garantirTalhoesFazendas(){
+  let mudou=false;
+  LISTAS.fazendas.forEach(f=>{ if(!TALHOES[f]){ TALHOES[f]=[]; mudou=true; } });
+  if(mudou) salvarTalhoes();
+}
+garantirTalhoesFazendas();
+
+const HOD_LABEL = {
+  'CAMINHONETE':'Hodômetro (km)','CAMINHÃO':'Hodômetro (km)','MOTOCICLETA':'Hodômetro (km)',
+  'TRATOR':'Horímetro (h)','COLHEITADEIRA':'Horímetro (h)','PULVERIZADOR':'Horímetro (h)',
+  'COMBOIO':'Horímetro (h)','CARRETINHA DE DIESEL':'—','TERCEIROS':'Horímetro/Hodômetro',
+};
+// Tipos que NÃO precisam de horímetro obrigatório
+const SEM_HODHOR = new Set(['CARRETINHA DE DIESEL','COMBOIO','TERCEIROS']);
+// Tipos com hodômetro (km) para cálculo km/L
+const USA_HODOMETRO = new Set(['CAMINHONETE','CAMINHÃO','MOTOCICLETA']);
+
+// ══════════ MIGRAÇÃO DE NOMES DE FAZENDA (registros antigos) ══════════
+(function migrarFazendas(){
+  const MAPA_FAZENDA = {
+    'Fazenda Boa Vista':'São José 1',
+    'Fazenda São João':'São José 2',
+    'Fazenda Santa Maria':'Minuano'
+  };
+  const hist = JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  let alterado = false;
+  hist.forEach(r=>{
+    if(MAPA_FAZENDA[r.fazenda]){ r.fazenda = MAPA_FAZENDA[r.fazenda]; alterado = true; }
+  });
+  if(alterado) localStorage.setItem('abast_hist', JSON.stringify(hist));
+})();
+
+// ══════════ ESTADO ══════════
+const form = {fazenda:'',talhao:[],data:'',safra:'',tipo:'',bem:'',operacao:'',hodhor:'',litros:'',responsavel:''};
+let paginaAtual = 1;
+
+// Data padrão = hoje
+document.getElementById('data').value = new Date().toISOString().split('T')[0];
+form.data = document.getElementById('data').value;
+
+// ══════════ RENDER LISTAS DINÂMICAS (Fazenda, Safra, Operação) ══════════
+function renderOpcoesFazenda(){
+  document.getElementById('opts-fazenda').innerHTML = LISTAS.fazendas.map(f=>
+    `<label class="opt" onclick="sel(this,'fazenda')"><input type="radio" name="fazenda" value="${f}"><div class="opt-circle"></div><span class="opt-label">${f}</span></label>`
+  ).join('');
+  document.getElementById('edit-fazenda').innerHTML = LISTAS.fazendas.map(f=>`<option>${f}</option>`).join('');
+}
+function renderOpcoesTalhao(){
+  const cont = document.getElementById('opts-talhao');
+  const card = document.getElementById('card-talhao');
+  if(!cont) return;
+  const fazenda = form.fazenda;
+  const operacao = form.operacao;
+  const lista = fazenda ? (TALHOES[fazenda]||[]) : [];
+  form.talhao = [];
+  const opRequer = operacao && operacao !== 'Particular';
+  if(!fazenda || lista.length===0 || !opRequer){
+    if(card) card.style.display='none';
+    return;
+  }
+  if(card) card.style.display='';
+  cont.innerHTML = lista.map(t=>{
+    const nome = typeof t==='object' ? t.nome : t;
+    const area = typeof t==='object' && t.area ? ` (${t.area} ha)` : '';
+    return `<div class="opt-check" onclick="toggleTalhao(this,'${nome}')">
+      <div class="opt-check-box">✓</div>
+      <span style="font-size:13px;font-weight:500">${nome}${area}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleTalhao(el, nome){
+  el.classList.toggle('selected');
+  if(el.classList.contains('selected')){
+    if(!form.talhao.includes(nome)) form.talhao.push(nome);
+  } else {
+    form.talhao = form.talhao.filter(t=>t!==nome);
+  }
+}
+function renderOpcoesSafra(){
+  const el = document.getElementById('opts-safra');
+  if(!el) return;
+  el.innerHTML = LISTAS.safras.map(s=>
+    `<label class="opt" onclick="sel(this,'safra')"><input type="radio" name="safra" value="${s}"><div class="opt-circle"></div><span class="opt-label">Safra ${s}</span></label>`
+  ).join('');
+}
+function renderOperacoesDatalist(){
+  document.getElementById('edit-ops-sugestoes').innerHTML = LISTAS.operacoes.map(o=>`<option value="${o}">`).join('');
+}
+function renderFiltrosFazenda(){
+  const opts = LISTAS.fazendas.map(f=>`<option>${f}</option>`).join('');
+  ['hist-fil-fazenda','painel-fazenda','exp-fil-fazenda'].forEach(id=>{
+    const el = document.getElementById(id);
+    const atual = el.value;
+    el.innerHTML = '<option value="">Todas as fazendas</option>'+opts;
+    if([...el.options].some(o=>o.value===atual)) el.value = atual;
+  });
+}
+function renderOpcoesOperacao(){
+  let html = LISTAS.operacoes.map(o=>
+    `<label class="opt" onclick='selOperacao(this,${JSON.stringify(o)})'><input type="radio" name="operacao"><div class="opt-circle"></div><span class="opt-label">${o}</span></label>`
+  ).join('');
+  document.getElementById('opts-operacao').innerHTML = html;
+}
+function selOperacao(el, valor){
+  el.closest('.opts-grid').querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  form.operacao = valor;
+  renderOpcoesTalhao();
+}
+// ══════════ SINCRONIZAÇÃO: atualizar tela ao receber dados remotos ══════════
+// Expor variáveis globais para o módulo Firebase poder atualizá-las
+window.TALHOES = TALHOES;
+window.BENS = BENS;
+window.LISTAS = LISTAS;
+
+window.forcarSyncConfig = function(){
+  if(!window.SYNC || !window.SYNC.ativo){ alert('Firebase não conectado ainda. Aguarde o ícone 🟢.'); return; }
+  window.salvarConfigRemoto('talhoes', TALHOES);
+  window.salvarConfigRemoto('bens', BENS);
+  window.salvarConfigRemoto('listas', LISTAS);
+  alert('Config enviada para o Firebase! Os outros celulares receberão em instantes.');
+};
+
+window.limparHistoricoLocal = function(){
+  if(!confirm('Apagar todos os registros de abastecimento DESTE aparelho?\n\nIsso não afeta outros celulares nem o Firebase — só limpa o armazenamento local aqui.')) return;
+  localStorage.removeItem('abast_hist');
+  localStorage.removeItem('abast_pendentes');
+  alert('Histórico local limpo! Se o Firebase estiver conectado (🟢), os registros serão baixados novamente ao recarregar.');
+  location.reload();
+};
+
+window.onSyncUpdate = function(){
+  // Reler variáveis do localStorage caso tenham sido atualizadas pelo Firebase
+  const talhoesRemoto = JSON.parse(localStorage.getItem('abast_talhoes')||'null');
+  if(talhoesRemoto){ Object.assign(TALHOES, talhoesRemoto); window.TALHOES = TALHOES; }
+  const bensRemoto = JSON.parse(localStorage.getItem('abast_bens')||'null');
+  if(bensRemoto){ Object.assign(BENS, bensRemoto); window.BENS = BENS; }
+  const listasRemoto = JSON.parse(localStorage.getItem('abast_listas')||'null');
+  if(listasRemoto){ Object.assign(LISTAS, listasRemoto); window.LISTAS = LISTAS; }
+  try{ const est=JSON.parse(localStorage.getItem('abast_estoque')||'[]'); ESTOQUE.length=0; est.forEach(x=>ESTOQUE.push(x)); }catch(e){}
+  renderAlertaEstoque();
+  const ativa = ['historico','novo','analise','config'].find(a=>document.getElementById('tabcontent-'+a).classList.contains('active'));
+  if(ativa==='historico') iniciarHistoricoMain();
+  if(ativa==='analise') iniciarPainelMain();
+  if(ativa==='config') iniciarConfig();
+  renderOpcoesFazenda();
+  renderOpcoesOperacao();
+};
+
+renderOpcoesFazenda();
+renderOpcoesSafra();
+renderOpcoesOperacao();
+renderOperacoesDatalist();
+renderFiltrosFazenda();
+
+
+// ══════════ ESTOQUE DE DIESEL ══════════
+const ESTOQUE_MINIMO = 500;
+let ESTOQUE = JSON.parse(localStorage.getItem('abast_estoque')||'[]');
+window.ESTOQUE = ESTOQUE;
+function salvarEstoqueLocal(){ localStorage.setItem('abast_estoque', JSON.stringify(ESTOQUE)); }
+function escHtml(t){ return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function fmtL(n){ return (Math.round(n*10)/10).toLocaleString('pt-BR',{maximumFractionDigits:1}); }
+function saldoEstoque(faz){
+  const movs = ESTOQUE.filter(e=>e.fazenda===faz);
+  if(!movs.length) return null;
+  const ini = movs.map(e=>e.data).sort()[0];
+  const entradas = movs.reduce((a,e)=>a+(parseFloat(e.litros)||0),0);
+  const hist = JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const saidas = hist.filter(r=>r.fazenda===faz && (r.data||'')>=ini).reduce((a,r)=>a+(parseFloat(String(r.litros).replace(',','.'))||0),0);
+  return {saldo:entradas-saidas, entradas, saidas, desde:ini};
+}
+function renderAlertaEstoque(){
+  const el=document.getElementById('alerta-estoque'); if(!el) return;
+  const baixos=[];
+  (LISTAS.fazendas||[]).forEach(f=>{ const s=saldoEstoque(f); if(s && s.saldo<ESTOQUE_MINIMO) baixos.push({f,saldo:s.saldo}); });
+  if(!baixos.length){ el.style.display='none'; el.innerHTML=''; return; }
+  el.style.display='block';
+  el.innerHTML = baixos.map(b=>{
+    const zero = b.saldo<=0;
+    return `<div style="background:${zero?'#C62828':'#E65100'};color:#fff;padding:9px 14px;font-size:13px;font-weight:600;text-align:center">⚠️ ${zero?'Estoque ZERADO':'Estoque baixo'} — ${escHtml(b.f)}: ${fmtL(b.saldo)} L</div>`;
+  }).join('');
+}
+function renderEstoque(){
+  renderAlertaEstoque();
+  const selF=document.getElementById('est-fazenda'); if(!selF) return;
+  const v=selF.value;
+  selF.innerHTML=(LISTAS.fazendas||[]).map(f=>`<option value="${escHtml(f)}">${escHtml(f)}</option>`).join('');
+  if(v && [...selF.options].some(o=>o.value===v)) selF.value=v;
+  const d=document.getElementById('est-data'); if(d && !d.value) d.value=new Date().toISOString().split('T')[0];
+  atualizarCamposNF();
+  const CU=calcularCustos();
+  const linhaCusto=(f,s)=>{ const pf=CU.porFaz[f]; if(!pf||pf.custoMedio==null) return ''; return `<br><span style="font-size:10px;color:#8D6E00">custo médio ${fmtR(pf.custoMedio)}/L${s.saldo>0?' · tanque vale '+fmtR(s.saldo*pf.custoMedio):''}${pf.compras?'':' (preço geral)'}</span>`; };
+  document.getElementById('estoque-saldos').innerHTML=(LISTAS.fazendas||[]).map(f=>{
+    const s=saldoEstoque(f);
+    if(!s) return `<div style="display:flex;justify-content:space-between;padding:7px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:13px;background:#fff"><b>${escHtml(f)}</b><span style="color:var(--tx3)">sem lançamentos</span></div>`;
+    const baixo=s.saldo<ESTOQUE_MINIMO;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid ${baixo?'#E53935':'var(--bd)'};border-radius:7px;margin-bottom:5px;font-size:13px;background:${baixo?'#FDECEA':'#fff'}"><span><b>${escHtml(f)}</b><br><span style="font-size:10px;color:var(--tx3)">desde ${s.desde.split('-').reverse().join('/')}: +${fmtL(s.entradas)} L / −${fmtL(s.saidas)} L</span>${linhaCusto(f,s)}</span><b style="font-size:16px;color:${baixo?'#C62828':'var(--verde)'}">${fmtL(s.saldo)} L${baixo?' ⚠️':''}</b></div>`;
+  }).join('');
+  const lista=[...ESTOQUE].sort((a,b)=>(b.data||'').localeCompare(a.data||'')||String(b.id).localeCompare(String(a.id))).slice(0,15);
+  const rot={entrada:'Entrada',inicial:'Saldo inicial',ajuste:'Ajuste'};
+  document.getElementById('estoque-lista').innerHTML = lista.length ? lista.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:12px;background:#fff"><span style="flex:1">${(e.data||'').split('-').reverse().join('/')} · ${escHtml(e.fazenda)}<br><span style="color:var(--tx3)">${rot[e.tipo]||'Entrada'}${e.nf?' · NF '+escHtml(e.nf):''}${e.fornecedor?' · '+escHtml(e.fornecedor):''}${e.responsavel?' · '+escHtml(e.responsavel):''}${e.obs?' · '+escHtml(e.obs):''}${numBR(e.valor)>0?`<br><b style="color:#8D6E00">${fmtR(numBR(e.valor))} · ${fmtR(numBR(e.valor)/numBR(e.litros))}/L</b>`:''}</span></span><b>${(parseFloat(e.litros)>0?'+':'')+fmtL(parseFloat(e.litros)||0)} L</b><button onclick="removerEstoque('${e.id}')" style="background:none;border:none;color:#e74c3c;font-size:16px;cursor:pointer">✕</button></div>`).join('') : '<p style="font-size:12px;color:var(--tx3)">Nenhum lançamento ainda. Comece com o “Saldo inicial” de cada fazenda.</p>';
+}
+function adicionarEstoque(){
+  const faz=document.getElementById('est-fazenda').value;
+  const tipo=document.getElementById('est-tipo').value;
+  const data=document.getElementById('est-data').value;
+  let litros=parseFloat(String(document.getElementById('est-litros').value).replace(',','.'));
+  if(!faz||!data||isNaN(litros)||litros===0){ alert('Preencha fazenda, data e litros.'); return; }
+  if(tipo!=='ajuste' && litros<0){ alert('Para tirar litros use “Ajuste (+ ou −)”.'); return; }
+  const e={id:'e'+Date.now(), fazenda:faz, tipo, data, litros,
+    responsavel:document.getElementById('est-resp').value.trim(),
+    obs:document.getElementById('est-obs').value.trim(), pend:true};
+  if(tipo==='entrada'){
+    const valor=numBR(document.getElementById('est-valor').value);
+    if(valor>0) e.valor=Math.round(valor*100)/100;
+    const nf=document.getElementById('est-nf').value.trim(); if(nf) e.nf=nf;
+    const fo=document.getElementById('est-fornecedor').value.trim(); if(fo) e.fornecedor=fo;
+  }
+  ESTOQUE.push(e); salvarEstoqueLocal();
+  const tentar=(n)=>{ if(typeof window.salvarEstoqueRemoto==='function') window.salvarEstoqueRemoto(e); else if(n>0) setTimeout(()=>tentar(n-1),1500); };
+  tentar(5);
+  ['est-litros','est-obs','est-valor','est-nf','est-fornecedor'].forEach(i=>{ const x=document.getElementById(i); if(x) x.value=''; });
+  atualizarPrecoNF();
+  renderEstoque();
+}
+// ══════════ CUSTO DO DIESEL ══════════
+// Compras (entradas com valor da nota) formam o custo médio do tanque de cada fazenda.
+// Cada abastecimento custa litros × custo médio do tanque da fazenda naquela data.
+function numBR(v){ const n=parseFloat(String(v==null?'':v).replace(',','.')); return isNaN(n)?0:n; }
+function fmtR(n){ return 'R$ '+(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function chaveAbast(r){ return r.id||r.dataHora||''; }
+function atualizarCamposNF(){
+  const box=document.getElementById('est-nf-box'); if(!box) return;
+  box.style.display=document.getElementById('est-tipo').value==='entrada'?'':'none';
+  atualizarPrecoNF();
+}
+function atualizarPrecoNF(){
+  const el=document.getElementById('est-preco'); if(!el) return;
+  const l=numBR(document.getElementById('est-litros').value), v=numBR(document.getElementById('est-valor').value);
+  el.textContent=(l>0&&v>0)?'= '+fmtR(v/l)+' por litro':'';
+}
+function calcularCustos(){
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const compras=ESTOQUE.filter(e=>e.tipo==='entrada'&&numBR(e.valor)>0&&numBR(e.litros)>0);
+  const lC=compras.reduce((a,e)=>a+numBR(e.litros),0), vC=compras.reduce((a,e)=>a+numBR(e.valor),0);
+  const precoGlobal=lC>0?vC/lC:null;
+  const porId={}, porFaz={};
+  const fazendas=new Set([...ESTOQUE.map(e=>e.fazenda),...hist.map(r=>r.fazenda)].filter(Boolean));
+  fazendas.forEach(f=>{
+    const cf=compras.filter(e=>e.fazenda===f).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
+    let custo=cf.length?numBR(cf[0].valor)/numBR(cf[0].litros):precoGlobal;
+    let qtd=0;
+    const ev=[...ESTOQUE.filter(e=>e.fazenda===f).map(e=>({d:e.data||'',k:0,e})),
+              ...hist.filter(r=>r.fazenda===f).map(r=>({d:r.data||'',k:1,r}))]
+      .sort((a,b)=>a.d.localeCompare(b.d)||a.k-b.k);
+    ev.forEach(x=>{
+      if(x.k===0){
+        const l=numBR(x.e.litros), v=numBR(x.e.valor);
+        if(x.e.tipo==='entrada'&&v>0&&l>0){ const q0=Math.max(qtd,0); custo=(custo==null||q0===0)?v/l:(q0*custo+v)/(q0+l); }
+        qtd+=l;
+      }else{
+        const l=numBR(x.r.litros);
+        porId[chaveAbast(x.r)]=custo==null?null:l*custo;
+        qtd-=l;
+      }
+    });
+    porFaz[f]={custoMedio:custo, compras:cf.length, gasto:cf.reduce((a,e)=>a+numBR(e.valor),0), litrosComprados:cf.reduce((a,e)=>a+numBR(e.litros),0)};
+  });
+  return {porId, porFaz, precoGlobal, gastoCompras:vC, litrosComprados:lC};
+}
+function custoDoAbast(c,r){ const v=c.porId[chaveAbast(r)]; return v==null?null:v; }
+function resumoCustos(dados){
+  const c=calcularCustos();
+  let total=0, litrosComCusto=0, semPreco=0;
+  const porBem={}, porFaz={}, porOp={};
+  const soma=(m,k,v,l)=>{ if(!k) return; m[k]=m[k]||{v:0,l:0}; m[k].v+=v; m[k].l+=l; };
+  dados.forEach(r=>{
+    const v=custoDoAbast(c,r), l=numBR(r.litros);
+    if(v==null){ semPreco++; return; }
+    total+=v; litrosComCusto+=l;
+    soma(porBem,(r.bem||'').trim(),v,l); soma(porFaz,r.fazenda,v,l); soma(porOp,r.operacao,v,l);
+  });
+  const ord=m=>Object.entries(m).sort((a,b)=>b[1].v-a[1].v);
+  return {c,total,litrosComCusto,semPreco,porBem:ord(porBem),porFaz:ord(porFaz),porOp:ord(porOp)};
+}
+function htmlListaCusto(titulo,lista,max){
+  if(!lista.length) return '';
+  const top=lista[0][1].v||1;
+  return `<div style="flex:1;min-width:220px">
+    <div style="font-size:11px;font-weight:700;color:var(--tx2);margin-bottom:6px">${titulo}</div>
+    ${lista.slice(0,max).map(([k,x])=>`<div style="margin-bottom:7px">
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;gap:8px"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(k)}</span><b style="white-space:nowrap">${fmtR(x.v)}</b></div>
+      <div style="font-size:9.5px;color:var(--tx3)">${fmtL(x.l)} L · ${fmtR(x.v/x.l)}/L</div>
+      <div style="background:var(--bd);border-radius:99px;height:5px;overflow:hidden"><div style="height:100%;background:var(--ouro);width:${Math.round(x.v/top*100)}%"></div></div>
+    </div>`).join('')}
+  </div>`;
+}
+function renderPainelCusto(dados){
+  const el=document.getElementById('painel-custo'); if(!el) return;
+  const titulo='<div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:10px">💰 Custo do diesel</div>';
+  if(!dados.length){ el.innerHTML=''; return; }
+  const R=resumoCustos(dados);
+  if(R.c.precoGlobal==null){
+    el.innerHTML=titulo+'<p style="font-size:12px;color:var(--tx3);margin:0">Nenhuma compra com valor de nota ainda. Em ⚙️ Config → Estoque de diesel, registre a <b>Entrada</b> com o valor total da nota para ver o custo aqui.</p>';
+    return;
+  }
+  const kpi=(lbl,val)=>`<div style="background:#FFF8E1;border:1px solid #FFD54F;border-radius:8px;padding:10px;text-align:center;flex:1;min-width:120px"><div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px">${lbl}</div><div style="font-size:18px;font-weight:700;color:#8D6E00">${val}</div></div>`;
+  el.innerHTML=titulo+`
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      ${kpi('Custo no período',fmtR(R.total))}
+      ${kpi('Custo médio por litro',R.litrosComCusto?fmtR(R.total/R.litrosComCusto):'—')}
+    </div>
+    ${R.semPreco?`<p style="font-size:11px;color:#E65100;margin:0 0 10px">⚠️ ${R.semPreco} abastecimento(s) sem preço (fazenda sem nenhuma nota com valor).</p>`:''}
+    <div style="display:flex;gap:18px;flex-wrap:wrap">
+      ${htmlListaCusto('🚜 Por bem',R.porBem,8)}
+      ${htmlListaCusto('🏡 Por fazenda',R.porFaz,8)}
+      ${htmlListaCusto('🛠️ Por operação',R.porOp,8)}
+    </div>`;
+}
+
+function removerEstoque(id){
+  if(!confirm('Excluir este lançamento de estoque?')) return;
+  const i=ESTOQUE.findIndex(e=>e.id===id); if(i>=0) ESTOQUE.splice(i,1);
+  salvarEstoqueLocal();
+  if(typeof window.excluirEstoqueRemoto==='function') window.excluirEstoqueRemoto(id);
+  renderEstoque();
+}
+
+renderAlertaEstoque();
+
+// ══════════ CONTROLE DE ACESSO (SENHA) ══════════
+const ABAS_PROTEGIDAS = ['historico','analise','config'];
+const SENHA_PADRAO = 'lazarini2024';
+let abaAlvo = null;
+
+function autorizado(){
+  return sessionStorage.getItem('abast_autorizado')==='1';
+}
+function getSenha(){
+  return localStorage.getItem('abast_senha') || SENHA_PADRAO;
+}
+function abrirSenha(aba){
+  abaAlvo = aba;
+  document.getElementById('senha-input').value='';
+  document.getElementById('senha-erro').style.display='none';
+  document.getElementById('modal-senha').classList.add('open');
+  setTimeout(()=>document.getElementById('senha-input').focus(),100);
+}
+function fecharSenha(){
+  document.getElementById('modal-senha').classList.remove('open');
+  abaAlvo = null;
+}
+function validarSenha(){
+  const valor = document.getElementById('senha-input').value;
+  if(valor === getSenha()){
+    sessionStorage.setItem('abast_autorizado','1');
+    fecharSenha();
+    if(abaAlvo) irParaAbaInterno(abaAlvo);
+  } else {
+    document.getElementById('senha-erro').style.display='block';
+  }
+}
+function alterarSenha(){
+  if(!autorizado()){ abrirSenha('analise'); return; }
+  const atual = getSenha();
+  const nova = prompt('Digite a nova senha de acesso (Histórico e Análise):', atual);
+  if(nova && nova.trim()){
+    localStorage.setItem('abast_senha', nova.trim());
+    alert('Senha alterada com sucesso!');
+  }
+}
+
+// ══════════ NAVEGAÇÃO PRINCIPAL ══════════
+function trocarMainTab(aba){
+  if(ABAS_PROTEGIDAS.includes(aba) && !autorizado()){
+    abrirSenha(aba);
+    return;
+  }
+  irParaAbaInterno(aba);
+}
+function irParaAbaInterno(aba){
+  ['historico','novo','analise','config'].forEach(a=>{
+    document.getElementById('maintab-'+a).classList.toggle('active', a===aba);
+    document.getElementById('tabcontent-'+a).classList.toggle('active', a===aba);
+  });
+  if(aba==='historico') iniciarHistoricoMain();
+  if(aba==='analise') iniciarPainelMain();
+  if(aba==='config') iniciarConfig();
+}
+
+// ══════════ ABA CONFIG: GERENCIAR LISTAS (bens, fazendas, safras, operações) ══════════
+const CONFIG_LABELS = {
+  'lista:fazendas':'Fazendas',
+  'lista:safras':'Safras',
+  'lista:operacoes':'Operações (editar nomes)',
+};
+function configGetLista(chave){
+  if(chave.startsWith('lista:')) return LISTAS[chave.split(':')[1]];
+  if(chave.startsWith('talhao:')) return TALHOES[chave.slice(7)];
+  return BENS[chave];
+}
+function configGetPadrao(chave){
+  if(chave.startsWith('lista:')) return LISTAS_PADRAO[chave.split(':')[1]];
+  if(chave.startsWith('talhao:')) return TALHOES_PADRAO[chave.slice(7)]||[];
+  return BENS_PADRAO[chave];
+}
+function configGetLabel(chave){
+  if(chave.startsWith('talhao:')) return 'Talhões — '+chave.slice(7);
+  return CONFIG_LABELS[chave]||chave;
+}
+function configSalvar(chave){
+  if(chave.startsWith('lista:')) salvarListas();
+  else if(chave.startsWith('talhao:')) salvarTalhoes();
+  else salvarBens();
+}
+function configAposMudar(chave){
+  if(chave==='lista:fazendas'){ renderOpcoesFazenda(); renderFiltrosFazenda(); garantirTalhoesFazendas(); iniciarConfig(); }
+  if(chave==='lista:safras'){ renderOpcoesSafra(); }
+  if(chave==='lista:operacoes'){ renderOpcoesOperacao(); renderOperacoesDatalist(); }
+  if(chave.startsWith('talhao:')) renderOpcoesTalhao();
+}
+
+function iniciarConfig(){
+  garantirTalhoesFazendas();
+  renderEstoque();
+  const selTipo = document.getElementById('config-tipo');
+  const valorAnterior = selTipo.value;
+  let html = '<optgroup label="Listas gerais">';
+  Object.keys(CONFIG_LABELS).forEach(k=>{ html += `<option value="${k}">${CONFIG_LABELS[k]}</option>`; });
+  html += '</optgroup><optgroup label="Bens por categoria">';
+  Object.keys(BENS).forEach(t=>{ html += `<option value="${t}">${t}</option>`; });
+  html += '</optgroup><optgroup label="Talhões por fazenda">';
+  LISTAS.fazendas.forEach(f=>{ html += `<option value="talhao:${f}">${f}</option>`; });
+  html += '</optgroup>';
+  selTipo.innerHTML = html;
+  if([...selTipo.options].some(o=>o.value===valorAnterior)) selTipo.value = valorAnterior;
+  renderConfigItens();
+}
+function renderConfigItens(){
+  const chave = document.getElementById('config-tipo').value;
+  const lista = configGetLista(chave)||[];
+  const ehTalhao = chave.startsWith('talhao:');
+  const ehBem = !chave.startsWith('lista:') && !ehTalhao;
+  document.getElementById('config-lista-titulo').textContent = ehBem ? 'Bens nesta categoria' : ehTalhao ? 'Talhões desta fazenda' : 'Itens';
+  // Alternar inputs
+  document.getElementById('config-add-normal').style.display = ehTalhao ? 'none' : 'flex';
+  document.getElementById('config-add-talhao').style.display = ehTalhao ? '' : 'none';
+  if(!ehTalhao) document.getElementById('config-novo-bem').placeholder = ehBem ? 'Nome do novo bem (ex: TRATOR 16)' : 'Novo item';
+  const cont = document.getElementById('config-lista-bens');
+  if(lista.length===0){
+    cont.innerHTML = '<p style="font-size:12px;color:var(--tx3)">Nenhum item cadastrado nesta lista.</p>';
+    return;
+  }
+  if(ehTalhao){
+    cont.innerHTML = lista.map((t,i)=>{
+      const nome = typeof t==='object' ? t.nome : t;
+      const area = typeof t==='object' && t.area ? t.area : '';
+      return `<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:6px;font-size:13px">
+        <span style="flex:1;font-weight:500">${nome}</span>
+        <span style="font-size:11px;color:var(--tx3);min-width:60px;text-align:right">${area?area+' ha':'sem área'}</span>
+        <button onclick="removerItemConfig(${i})" style="background:none;border:none;color:#e74c3c;font-size:16px;cursor:pointer;line-height:1">✕</button>
+      </div>`;
+    }).join('');
+  }else{
+    cont.innerHTML = lista.map((b,i)=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:8px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:6px;font-size:13px">
+        <span>${b}</span>
+        <button onclick="removerItemConfig(${i})" style="background:none;border:none;color:#e74c3c;font-size:16px;cursor:pointer;line-height:1">✕</button>
+      </div>`).join('');
+  }
+}
+function adicionarItemConfig(){
+  const chave = document.getElementById('config-tipo').value;
+  const lista = configGetLista(chave);
+  const ehTalhao = chave.startsWith('talhao:');
+  if(ehTalhao){
+    const nome = (document.getElementById('config-talhao-nome').value||'').trim();
+    const areaRaw = (document.getElementById('config-talhao-area').value||'').trim();
+    const area = areaRaw ? parseFloat(areaRaw).toString() : '';
+    if(!nome){alert('Informe o nome do talhão.');return;}
+    if(lista.some(t=>(typeof t==='object'?t.nome:t)===nome)){alert('Esse talhão já existe nesta fazenda.');return;}
+    lista.push({nome, area});
+    configSalvar(chave); configAposMudar(chave);
+    document.getElementById('config-talhao-nome').value='';
+    document.getElementById('config-talhao-area').value='';
+  }else{
+    const input = document.getElementById('config-novo-bem');
+    const nome = input.value.trim();
+    if(!nome) return;
+    if(lista.includes(nome)){alert('Esse item já existe nessa lista.');return;}
+    lista.push(nome);
+    configSalvar(chave); configAposMudar(chave);
+    input.value='';
+  }
+  renderConfigItens();
+}
+function removerItemConfig(indice){
+  const chave = document.getElementById('config-tipo').value;
+  const lista = configGetLista(chave);
+  const item = lista[indice];
+  const nomeExib = typeof item==='object' ? item.nome : item;
+  if(!confirm(`Remover "${nomeExib}" da lista? (Registros antigos no histórico não serão afetados)`)) return;
+  lista.splice(indice,1);
+  configSalvar(chave);
+  configAposMudar(chave);
+  renderConfigItens();
+}
+function restaurarItensConfig(){
+  const chave = document.getElementById('config-tipo').value;
+  if(!confirm(`Restaurar a lista padrão de "${configGetLabel(chave)}"? Isso desfaz suas alterações nesta lista.`)) return;
+  const padrao = configGetPadrao(chave)||[];
+  if(chave.startsWith('lista:')) LISTAS[chave.split(':')[1]] = JSON.parse(JSON.stringify(padrao));
+  else if(chave.startsWith('talhao:')) TALHOES[chave.slice(7)] = JSON.parse(JSON.stringify(padrao));
+  else BENS[chave] = JSON.parse(JSON.stringify(padrao));
+  configSalvar(chave);
+  configAposMudar(chave);
+  renderConfigItens();
+}
+
+// ══════════ STEPS BAR ══════════
+const STEP_LABELS = ['Fazenda','Tipo','Bem','Detalhes','Confirmar'];
+function renderSteps(){
+  document.getElementById('steps-bar').innerHTML = STEP_LABELS.map((l,i)=>{
+    const n=i+1;
+    const cls=n<paginaAtual?'step done':n===paginaAtual?'step active':'step';
+    const sep=i<STEP_LABELS.length-1?'<div class="step-line"></div>':'';    return`<div class="${cls}"><div class="step-num">${n<paginaAtual?'✓':n}</div><span style="display:${window.innerWidth<380?'none':'inline'}">${l}</span></div>${sep}`;
+  }).join('');
+}
+renderSteps();
+
+// ══════════ NAVEGAÇÃO FORMULÁRIO ══════════
+function irPara(pg){
+  if(pg===2){
+    form.data = document.getElementById('data').value;
+    form.responsavel = document.getElementById('responsavel').value.trim();
+  }
+  if(pg===2&&!form.fazenda){alert('Selecione a fazenda!');return;}
+  if(pg===2&&!form.data){alert('Informe a data!');return;}
+  if(pg===2&&!form.responsavel){alert('Informe o responsável!');return;}
+  if(pg===3&&!form.tipo){alert('Selecione o tipo de bem!');return;}
+  if(pg===4){
+    if(form.tipo==='TERCEIROS'){
+      const bemT=document.getElementById('bem-terceiros').value.trim();
+      if(!bemT){alert('Descreva o bem terceirizado!');return;}
+      form.bem=bemT;
+    } else {
+      if(!form.bem){alert('Selecione o bem!');return;}
+    }
+  }
+  if(pg===5){
+    if(!form.operacao){alert('Selecione a operação!');return;}
+    const litrosVal=document.getElementById('litros').value.trim();
+    if(!litrosVal||parseFloat(litrosVal)<=0){alert('Informe os litros!');return;}
+    const hodhorVal=document.getElementById('hodhor').value.trim();
+    if(!SEM_HODHOR.has(form.tipo)&&!hodhorVal){
+      alert('Informe o '+(HOD_LABEL[form.tipo]||'Horímetro')+'!');return;
+    }
+    form.hodhor=hodhorVal;
+    form.litros=litrosVal;
+    gerarResumo();
+  }
+  if(pg===4){
+    form.talhao = [];
+    const card = document.getElementById('card-talhao');
+    if(card) card.style.display='none';
+  }
+  if(pg===3){
+    form.bem='';
+    const ehTerceiros = form.tipo==='TERCEIROS';
+    const lista = ehTerceiros ? [] : (BENS[form.tipo]||[]);
+    const labelTipo = ehTerceiros ? 'terceirizado' : form.tipo.toLowerCase();
+    document.getElementById('lbl-bem').innerHTML=`Qual ${labelTipo} deseja abastecer? <span class="req">*</span>`;
+    // Atualizar label e obrigatoriedade do horímetro
+    const hodLabel = HOD_LABEL[form.tipo]||'Horímetro';
+    document.getElementById('lbl-hodhor').textContent = hodLabel + (SEM_HODHOR.has(form.tipo)?'':' *');
+    const reqEl = document.getElementById('req-hodhor');
+    if(reqEl) reqEl.style.display = SEM_HODHOR.has(form.tipo)?'none':'inline';
+    // Mostrar/esconder campo texto terceiros
+    const bemTerceiros = document.getElementById('bem-terceiros');
+    const btnTerceiros = document.getElementById('btn-terceiros-next');
+    const optsBem = document.getElementById('opts-bem');
+    if(ehTerceiros){
+      optsBem.innerHTML='<p style="font-size:12px;color:var(--tx3);margin-bottom:8px">Digite o nome do bem terceirizado:</p>';
+      bemTerceiros.style.display='block';
+      bemTerceiros.value='';
+      if(btnTerceiros) btnTerceiros.style.display='flex';
+    }else{
+      bemTerceiros.style.display='none';
+      if(btnTerceiros) btnTerceiros.style.display='none';
+      optsBem.innerHTML=lista.map(b=>`<label class="opt" onclick="sel(this,'bem')"><input type="radio" name="bem" value="${b}"><div class="opt-circle"></div><span class="opt-label" style="font-size:12px">${b}</span></label>`).join('');
+    }
+  }
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('pg'+pg).classList.add('active');
+  paginaAtual=pg;
+  renderSteps();
+  window.scrollTo(0,0);
+}
+
+// ══════════ SELEÇÃO ══════════
+function sel(el, campo){
+  const val = el.querySelector('input').value;
+  el.closest('.options,.opts-grid').querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  form[campo]=val;
+  // Avanço automático ao selecionar tipo ou bem
+  if(campo==='tipo') setTimeout(()=>irPara(3), 150);
+  if(campo==='bem')  setTimeout(()=>irPara(4), 150);
+  // Mostra/esconde talhão conforme operação selecionada
+  if(campo==='operacao') renderOpcoesTalhao();
+}
+
+// ══════════ RESUMO ══════════
+function gerarResumo(){
+  const talhaoLabel = Array.isArray(form.talhao) && form.talhao.length>0 ? form.talhao.join(', ') : NAO_SE_APLICA;
+  const campos=[
+    ['Fazenda',form.fazenda],
+    ['Talhão',talhaoLabel],
+    ['Data',form.data?new Date(form.data+'T12:00:00').toLocaleDateString('pt-BR'):'—'],
+    ['Tipo de bem',form.tipo],
+    ['Bem',form.bem],
+    ['Operação',form.operacao],
+    [HOD_LABEL[form.tipo]||'Horímetro',form.hodhor||'—'],
+    ['Litros',form.litros+' L'],
+    ['Responsável',form.responsavel],
+  ];
+  document.getElementById('resumo').innerHTML=campos.map(([l,v])=>`
+    <div class="resumo-item"><span class="resumo-label">${l}</span><span class="resumo-val">${v}</span></div>`).join('');
+}
+
+// ══════════ ENVIO ══════════
+function enviar(){
+  const reg={
+    id:'a'+Date.now(),
+    ...form,
+    dataHora: new Date().toISOString(),
+    dataFormatada: new Date(form.data+'T12:00:00').toLocaleDateString('pt-BR'),
+  };
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  hist.unshift(reg);
+  localStorage.setItem('abast_hist',JSON.stringify(hist));
+  // Tenta enviar ao Firebase com retry caso módulo ainda esteja carregando
+  const tentarEnviar=(tentativas)=>{
+    if(typeof window.enviarParaFirebase==='function'){
+      window.enviarParaFirebase(reg);
+    } else if(tentativas>0){
+      setTimeout(()=>tentarEnviar(tentativas-1), 1000);
+    }
+  };
+  tentarEnviar(5);
+  renderAlertaEstoque();
+  irPara(6);
+  paginaAtual=6;
+  renderSteps();
+}
+
+// ══════════ NOVO REGISTRO ══════════
+function novoRegistro(){
+  Object.keys(form).forEach(k=>form[k]='');
+  form.talhao = [];
+  document.getElementById('data').value=new Date().toISOString().split('T')[0];
+  form.data=document.getElementById('data').value;
+  ['hodhor','litros','responsavel'].forEach(id=>document.getElementById(id).value='');
+  const bt=document.getElementById('bem-terceiros');
+  if(bt){bt.value='';bt.style.display='none';}
+  const bnt=document.getElementById('btn-terceiros-next');
+  if(bnt) bnt.style.display='none';
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('selected'));
+  const cardT=document.getElementById('card-talhao');
+  if(cardT) cardT.style.display='none';
+  irPara(1);
+}
+
+// ══════════ HISTÓRICO PRINCIPAL ══════════
+function iniciarHistoricoMain(){
+  renderHistoricoMain();
+}
+
+function renderHistoricoMain(){
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const busca=(document.getElementById('hist-busca').value||'|').toLowerCase();
+  const filFazenda=(document.getElementById('hist-fil-fazenda')||{}).value||'';
+  const filTipo=(document.getElementById('hist-fil-tipo')||{}).value||'';
+  const dataIni=(document.getElementById('hist-data-ini')||{}).value||'';
+  const dataFim=(document.getElementById('hist-data-fim')||{}).value||'';
+  const dados=hist.filter(r=>{
+    if(filFazenda && r.fazenda!==filFazenda) return false;
+    if(filTipo && r.tipo!==filTipo) return false;
+    if(dataIni||dataFim){const d=r.data||'';if(dataIni&&d&&d<dataIni)return false;if(dataFim&&d&&d>dataFim)return false;}
+    if(busca!=='|'){
+      const tStr = Array.isArray(r.talhao) ? r.talhao.join(' ') : (r.talhao||'');
+      const txt=[r.bem,r.tipo,r.operacao,r.responsavel,r.fazenda,tStr].join(' ').toLowerCase();
+      if(!txt.includes(busca)) return false;
+    }
+    return true;
+  });
+
+  const countEl=document.getElementById('hist-count-main');
+  countEl.textContent = dados.length===0?'Nenhum registro encontrado':
+    dados.length===1?'1 registro':dados.length+' registros';
+
+  const el=document.getElementById('hist-lista-main');
+  if(!dados.length){
+    el.innerHTML='<p style="text-align:center;color:var(--tx3);font-size:13px;padding:30px">Nenhum registro. Clique em + para registrar.</p>';
+    return;
+  }
+  el.innerHTML=dados.slice(0,200).map(r=>{
+          const ts = Array.isArray(r.talhao) ? r.talhao.join(', ') : (r.talhao||'');
+          const te = ts && ts!==NAO_SE_APLICA ? ' • '+ts : (r.safra?' • Safra '+r.safra:'');
+          return `
+    <div class="hist-item">
+      <div class="hist-top">⛽ ${r.bem||r.tipo} — ${r.dataFormatada}</div>
+      <div class="hist-det">
+        📍 ${r.fazenda}${te} &nbsp;|&nbsp; ${r.operacao}<br>
+        🔢 ${r.litros}L &nbsp;|&nbsp; ${HOD_LABEL[r.tipo]||'Horímetro'}: ${r.hodhor||'—'}<br>
+        👤 ${r.responsavel}
+      </div>
+      <div class="hist-actions">
+        <button class="btn-edit" onclick="abrirEdicao('${r.id}')">✏ Editar</button>
+        <button class="btn-del" onclick="excluirRegistro('${r.id}')">🗑 Excluir</button>
+      </div>
+    </div>`}).join('');
+}
+
+// ══════════ EDIÇÃO ══════════
+function abrirEdicao(id){
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const r=hist.find(x=>x.id===id);
+  if(!r) return;
+  document.getElementById('edit-id').value=id;
+  document.getElementById('edit-data').value=r.data||'';  document.getElementById('edit-fazenda').value=r.fazenda||'';  document.getElementById('edit-safra').value=r.safra||'';  document.getElementById('edit-tipo').value=r.tipo||'TRATOR';  document.getElementById('edit-operacao').value=r.operacao||'';  document.getElementById('edit-hodhor').value=r.hodhor||'';  document.getElementById('edit-litros').value=r.litros||'';  document.getElementById('edit-responsavel').value=r.responsavel||'';  document.getElementById('edit-lbl-hodhor').textContent=HOD_LABEL[r.tipo]||'Horímetro / Hodômetro';  atualizarBensEdicao(r.bem);  atualizarTalhoesEdicao(r.talhao);
+  document.getElementById('modal-edit').classList.add('open');
+}
+
+function atualizarBensEdicao(bemAtual){
+  const tipo=document.getElementById('edit-tipo').value;
+  const lista=BENS[tipo]||[];
+  document.getElementById('edit-lbl-hodhor').textContent=HOD_LABEL[tipo]||'Horímetro / Hodômetro';
+  document.getElementById('edit-bem').innerHTML=lista.map(b=>`<option value="${b}"${b===bemAtual?' selected':''}}>${b}</option>`).join('');
+}
+
+function atualizarTalhoesEdicao(talhaoAtual){
+  const fazenda=document.getElementById('edit-fazenda').value;
+  const lista=(TALHOES[fazenda]||[]).map(t=>typeof t==='object'?t.nome:t).concat([NAO_SE_APLICA]);
+  document.getElementById('edit-talhao').innerHTML=lista.map(t=>`<option value="${t}"${t===talhaoAtual?' selected':''}>${t}</option>`).join('');
+}
+
+function salvarEdicao(){
+  const id=document.getElementById('edit-id').value;
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const idx=hist.findIndex(x=>x.id===id);
+  if(idx<0) return;
+  const data=document.getElementById('edit-data').value;
+  hist[idx]={
+    ...hist[idx],
+    data,
+    dataFormatada: data?new Date(data+'T12:00:00').toLocaleDateString('pt-BR'):hist[idx].dataFormatada,
+    fazenda: document.getElementById('edit-fazenda').value,
+    talhao: document.getElementById('edit-talhao').value,
+    safra: document.getElementById('edit-safra').value,
+    tipo: document.getElementById('edit-tipo').value,
+    bem: document.getElementById('edit-bem').value,
+    operacao: document.getElementById('edit-operacao').value,
+    hodhor: document.getElementById('edit-hodhor').value,
+    litros: document.getElementById('edit-litros').value,
+    responsavel: document.getElementById('edit-responsavel').value,
+  };
+  localStorage.setItem('abast_hist',JSON.stringify(hist));
+  // Sincroniza edição com Firebase — sobrescreve o registro existente
+  const regEditado = hist[idx];
+  const tentarSincEdicao=(tentativas)=>{
+    if(typeof window.enviarParaFirebase==='function'){
+      window.enviarParaFirebase(regEditado);
+    }else if(tentativas>0){
+      setTimeout(()=>tentarSincEdicao(tentativas-1),1000);
+    }
+  };
+  tentarSincEdicao(5);
+  fecharEdicao();
+  renderHistoricoMain();
+}
+
+function fecharEdicao(){document.getElementById('modal-edit').classList.remove('open');}
+
+function excluirRegistro(id){
+  if(!confirm('Excluir este registro? Será removido de todos os dispositivos.')) return;
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]').filter(x=>x.id!==id);
+  localStorage.setItem('abast_hist',JSON.stringify(hist));
+  // Remove também dos pendentes (caso nunca tenha sido enviado)
+  const pend=JSON.parse(localStorage.getItem('abast_pendentes')||'[]').filter(x=>x.id!==id);
+  localStorage.setItem('abast_pendentes',JSON.stringify(pend));
+  // Remove do Firebase
+  if(typeof window.excluirDoFirebase==='function') window.excluirDoFirebase(id);
+  renderAlertaEstoque();
+  renderHistoricoMain();
+}
+
+// ══════════ ANÁLISE ══════════
+function iniciarPainelMain(){
+  renderPainel();
+  atualizarTagsExport();
+}
+
+// Sub-abas análise
+function trocarSubTab(aba){
+  ['painel','exportar','qr'].forEach(a=>{
+    document.getElementById('subtab-'+a).classList.toggle('active',a===aba);
+    document.getElementById('subtab-content-'+a).style.display=a===aba?'':' none';
+  });
+  if(aba==='qr') renderQR();
+}
+
+// ══════════ QR CODE ══════════
+function renderQR(){
+  const url=window.location.href.split('?')[0];
+  document.getElementById('qr-url').textContent=url;
+  const el=document.getElementById('qrcode');
+  el.innerHTML='';
+  new QRCode(el,{text:url,width:200,height:200,colorDark:'#2D6A4F',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});
+}
+
+// ══════════ PAINEL DE ANÁLISE ══════════
+function renderPainel(){
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const fz=document.getElementById('painel-fazenda').value;
+  const dataIni=document.getElementById('painel-data-ini').value;
+  const dataFim=document.getElementById('painel-data-fim').value;
+  // Lista de bens (da fazenda escolhida) para o filtro
+  const selBem=document.getElementById('painel-bem');
+  const bemAtual=selBem.value;
+  const porTipo={};
+  hist.filter(r=>r.bem&&(!fz||r.fazenda===fz)).forEach(r=>{ (porTipo[r.tipo||'OUTROS']=porTipo[r.tipo||'OUTROS']||new Set()).add(r.bem.trim()); });
+  const bensLista=[].concat(...Object.values(porTipo).map(x=>[...x]));
+  const cmp=(a,b)=>a.localeCompare(b,'pt-BR',{numeric:true});
+  selBem.innerHTML='<option value="">🔎 Filtrar por bem (ex.: TRATOR 165)</option>'+Object.keys(porTipo).sort(cmp).map(t=>`<optgroup label="${escHtml(t)}">`+[...porTipo[t]].sort(cmp).map(b=>`<option value="${escHtml(b)}">${escHtml(b)}</option>`).join('')+'</optgroup>').join('');
+  selBem.value=bensLista.includes(bemAtual)?bemAtual:'';
+  const bemSel=selBem.value;
+  let dados=hist.filter(r=>{
+    if(fz&&r.fazenda!==fz)return false;
+    if(bemSel&&(r.bem||'').trim()!==bemSel)return false;
+    if(dataIni||dataFim){const d=r.data||'';if(dataIni&&d&&d<dataIni)return false;if(dataFim&&d&&d>dataFim)return false;}
+    return true;
+  });
+
+  // Atualizar subtítulo do PDF
+  const sub=document.getElementById('print-subtitulo');
+  if(sub){
+    const partes=[];
+    if(fz) partes.push('Fazenda: '+fz); else partes.push('Todas as fazendas');
+    if(bemSel) partes.push('Bem: '+bemSel);
+    if(dataIni) partes.push('De: '+dataIni.split('-').reverse().join('/'));
+    if(dataFim) partes.push('Até: '+dataFim.split('-').reverse().join('/'));
+    partes.push('Gerado em '+new Date().toLocaleDateString('pt-BR'));
+    sub.textContent=partes.join(' · ');
+  }
+
+  if(!dados.length){
+    document.getElementById('painel-stats').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:20px;color:var(--tx3);font-size:13px">Nenhum registro encontrado.</div>';
+    document.getElementById('painel-tipo').innerHTML='';
+    renderPainelCusto([]);
+    document.getElementById('painel-talhao').innerHTML='';
+    document.getElementById('painel-op').innerHTML='';
+    document.getElementById('painel-lista').innerHTML='';
+    return;
+  }
+  const totalL=dados.reduce((s,r)=>s+(parseFloat(r.litros)||0),0);
+  const totalReg=dados.length;
+  const mediaL=totalL/totalReg;
+
+  // ── BLOCO 1: KPIs ──
+  const maiorBem=maiorConsumidorBem(dados);
+  document.getElementById('painel-stats').innerHTML=`
+    <div style="background:var(--verde-bg);border:1px solid var(--verde-cl);border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:10px;color:var(--verde-tx);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Total de Litros</div>
+      <div style="font-size:20px;font-weight:700;color:var(--verde)">${totalL.toLocaleString('pt-BR',{maximumFractionDigits:1})} L</div>
+    </div>
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Abastecimentos</div>
+      <div style="font-size:20px;font-weight:700;color:var(--tx)">${totalReg}</div>
+    </div>
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px;text-align:center">
+      <div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Média/abastecimento</div>
+      <div style="font-size:20px;font-weight:700;color:var(--tx)">${mediaL.toLocaleString('pt-BR',{maximumFractionDigits:1})} L</div>
+    </div>
+    <div style="background:var(--sf);border:1px solid var(--bd);border-radius:8px;padding:12px;text-align:center;overflow:hidden">
+      <div style="font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">Maior consumidor</div>
+      <div style="font-size:11px;font-weight:700;color:var(--tx);line-height:1.3">${maiorBem}</div>
+    </div>`;
+
+  renderPainelCusto(dados);
+
+  // ── BLOCO 2: Pizza por tipo (donut) ──
+  const tipos=['TRATOR','COLHEITADEIRA','PULVERIZADOR','CAMINHONETE','CAMINHÃO','COMBOIO','MOTOCICLETA','CARRETINHA DE DIESEL'];
+  const icons={'TRATOR':'🚜','COLHEITADEIRA':'🌾','PULVERIZADOR':'💧','CAMINHONETE':'🚙','CAMINHÃO':'🚛','COMBOIO':'⛽','MOTOCICLETA':'🏍️','CARRETINHA DE DIESEL':'🛢️'};
+  const tipoData=tipos.map((t,i)=>({
+    tipo:t,
+    litros:dados.filter(r=>r.tipo===t).reduce((s,r)=>s+(parseFloat(r.litros)||0),0),
+    count:dados.filter(r=>r.tipo===t).length,
+    cor:CHART_COLORS[i%CHART_COLORS.length]
+  })).filter(x=>x.litros>0).sort((a,b)=>b.litros-a.litros);
+  const totalTipo=tipoData.reduce((s,x)=>s+x.litros,0)||1;
+  document.getElementById('painel-tipo').innerHTML=`
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:12px">🍕 Consumo por tipo — pizza</div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <canvas id="chart-tipo" style="width:140px;height:140px;flex-shrink:0"></canvas>
+      <div style="flex:1;min-width:130px">
+        ${tipoData.map(x=>`
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+            <span style="width:10px;height:10px;border-radius:2px;background:${x.cor};flex-shrink:0"></span>
+            <span style="flex:1;font-size:11.5px;font-weight:500">${icons[x.tipo]||'⚙'} ${x.tipo}</span>
+            <span style="font-size:11px;font-weight:700;color:var(--tx3)">${Math.round(x.litros/totalTipo*100)}%</span>
+          </div>
+          <div style="background:var(--bd);border-radius:99px;height:5px;margin-bottom:8px;overflow:hidden">
+            <div style="height:100%;border-radius:99px;background:${x.cor};width:${Math.round(x.litros/totalTipo*100)}%"></div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  desenharDonut(document.getElementById('chart-tipo'), tipoData.map(x=>({valor:x.litros,cor:x.cor})));
+
+  // ── BLOCO 3: Média por Operação — barras horizontais ──
+  // CÁLCULO: para cada operação, soma todos os litros e divide pela qtd de abastecimentos
+  // Ex: Colheita teve 3 abastecimentos de 200, 250, 150L → média = 600/3 = 200L
+  const opGroups={};
+  dados.forEach(r=>{
+    if(!r.operacao)return;
+    if(!opGroups[r.operacao])opGroups[r.operacao]={total:0,count:0};
+    opGroups[r.operacao].total+=(parseFloat(r.litros)||0);
+    opGroups[r.operacao].count++;
+  });
+  const opMediaData=Object.entries(opGroups)
+    .map(([op,v])=>({label:op,valor:v.total/v.count,total:v.total,count:v.count}))
+    .sort((a,b)=>b.valor-a.valor).slice(0,8);
+  document.getElementById('painel-op').innerHTML=`
+    <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:3px">📊 Média por operação</div>
+    <div style="font-size:10px;color:var(--tx3);margin-bottom:12px">Litros médios por abastecimento · (total de vezes entre parênteses)</div>
+    <canvas id="chart-op-media" style="width:100%;display:block"></canvas>`;
+  desenharBarrasMedia(document.getElementById('chart-op-media'), opMediaData, getCorCSS('--ouro'));
+
+  // ── BLOCO 4: Consumo por Bem — L/hora ou km/L (diferença de horímetro) ──
+  // Usa o histórico COMPLETO para calcular eficiência (não só o filtrado por fazenda)
+  // Lógica: horímetro final − horímetro inicial = horas trabalhadas; total litros ÷ horas = L/h
+  const histCompleto = JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  // Determina quais bens aparecem nos dados filtrados
+  const bensNoFiltro = new Set(dados.filter(r=>r.bem).map(r=>r.bem.trim().toUpperCase()));
+  // Para o cálculo de eficiência, filtra pelo mesmo período da análise (dataIni/dataFim/fazenda)
+  // mas usa dados filtrados (dados) para garantir que o período seja respeitado
+  const bemHistMap = {};
+  dados.filter(r=>r.bem&&r.hodhor).forEach(r=>{
+    const bemKey = r.bem.trim().toUpperCase();
+    if(!bemHistMap[bemKey]) bemHistMap[bemKey]={tipo:r.tipo,bemOriginal:r.bem.trim(),leituras:[],totalLitros:0};
+    const hod = parseFloat(r.hodhor);
+    const lit = parseFloat(r.litros)||0;
+    if(!isNaN(hod) && hod>0){
+      bemHistMap[bemKey].leituras.push(hod);
+      bemHistMap[bemKey].totalLitros += lit;
+    }
+  });
+  const bemEficiencia = [];
+  Object.entries(bemHistMap).forEach(([bemKey,{tipo,bemOriginal,leituras,totalLitros}])=>{
+    if(!bensNoFiltro.has(bemKey)) return;
+    if(leituras.length < 2) return; // precisa de pelo menos 2 leituras para calcular
+    const hodMin = Math.min(...leituras);
+    const hodMax = Math.max(...leituras);
+    const totalHoras = hodMax - hodMin;
+    if(totalHoras <= 0 || totalLitros <= 0) return;
+    const usaKm = USA_HODOMETRO.has(tipo);
+    const valor = usaKm ? totalHoras/totalLitros : totalLitros/totalHoras;
+    if(!isFinite(valor) || valor <= 0) return;
+    // Validação anti-absurdo
+    if(usaKm && valor > 30) return;
+    if(!usaKm && valor > 150) return;
+    bemEficiencia.push({label:bemOriginal, valor, abast:leituras.length, horas:totalHoras, litros:totalLitros, unidade:usaKm?'km/L':'L/h'});
+  });
+  bemEficiencia.sort((a,b)=>{
+    const aLh = a.unidade==='L/h';
+    return aLh ? b.valor-a.valor : a.valor-b.valor;
+  });
+  if(bemEficiencia.length>0){
+    const maxVal = Math.max(...bemEficiencia.map(x=>x.valor),1);
+    const barras = bemEficiencia.slice(0,12).map(x=>{
+      const pct = Math.round(x.valor/maxVal*100);
+      const cor = x.unidade==='L/h' ? 'var(--verde)' : 'var(--ouro)';
+      const detalhe = x.unidade==='L/h'
+        ? `${x.litros.toLocaleString('pt-BR',{maximumFractionDigits:0})} L ÷ ${x.horas.toLocaleString('pt-BR',{maximumFractionDigits:1})} h`
+        : `${x.horas.toLocaleString('pt-BR',{maximumFractionDigits:0})} km ÷ ${x.litros.toLocaleString('pt-BR',{maximumFractionDigits:0})} L`;
+      return `<div style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:2px">
+          <span style="font-weight:500;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%">${x.label}</span>
+          <span style="font-weight:700;color:var(--tx2);margin-left:8px">${x.valor.toLocaleString('pt-BR',{maximumFractionDigits:2})} ${x.unidade}</span>
+        </div>
+        <div style="font-size:9px;color:var(--tx3);margin-bottom:3px">${detalhe} · ${x.abast} abastec.</div>
+        <div style="background:var(--bd);border-radius:99px;height:8px;overflow:hidden">
+          <div style="height:100%;border-radius:99px;background:${cor};width:${pct}%"></div>
+        </div>
+      </div>`;
+    }).join('');
+    document.getElementById('painel-talhao').innerHTML=`
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:3px">⚡ Eficiência por bem</div>
+      <div style="font-size:10px;color:var(--tx3);margin-bottom:10px">🟢 L/hora · 🟡 km/L — total de litros ÷ (horímetro final − horímetro inicial) no período</div>
+      ${barras}`;
+  }else{
+    document.getElementById('painel-talhao').innerHTML=`
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:6px">⚡ Eficiência por bem</div>
+      <p style="font-size:12px;color:var(--tx3);margin:0">Necessário pelo menos 2 abastecimentos com horímetro/hodômetro registrado na mesma máquina para calcular.</p>`;
+  }
+
+  // ── BLOCO 5: Tabela cruzada Operação × Talhão (suporta múltiplos talhões por abastecimento) ──
+  // Helper: normaliza talhao para array
+  const getTalhoes = r => Array.isArray(r.talhao) ? r.talhao.filter(t=>t&&t!==NAO_SE_APLICA) : (r.talhao&&r.talhao!==NAO_SE_APLICA ? [r.talhao] : []);
+  const dadosTalhao = dados.filter(r=>getTalhoes(r).length>0 && r.operacao);
+
+  // Mapa de áreas
+  const areaMap={};
+  const fzFiltro=document.getElementById('painel-fazenda').value;
+  const fazendasParaLer=fzFiltro?[fzFiltro]:LISTAS.fazendas;
+  fazendasParaLer.forEach(faz=>{
+    (TALHOES[faz]||[]).forEach(t=>{
+      const nome=typeof t==='object'?t.nome:t;
+      const area=typeof t==='object'&&t.area?parseFloat(t.area):null;
+      if(area) areaMap[nome]=area;
+    });
+  });
+
+  if(dadosTalhao.length){
+    const ops=[...new Set(dadosTalhao.map(r=>r.operacao))].sort();
+    // Para cada abastecimento com múltiplos talhões: distribuir litros proporcionalmente pela área (ou igualmente se sem área)
+    // Na tabela, cada combinação op×talhão recebe os litros daquele abastecimento ÷ soma das áreas dos talhões × área do talhão
+    // Se sem área: divide igualmente
+    const mapa={};
+    dadosTalhao.forEach(r=>{
+      const tals = getTalhoes(r);
+      const litros = parseFloat(r.litros)||0;
+      const op = r.operacao;
+      // Calcular área total do grupo de talhões
+      const areas = tals.map(t=>areaMap[t]||null);
+      const temTodosArea = areas.every(a=>a!==null);
+      const areaTotal = temTodosArea ? areas.reduce((s,a)=>s+a,0) : null;
+      tals.forEach((t,i)=>{
+        // L atribuídos a este talhão
+        const litrosTal = areaTotal ? litros*(areas[i]/areaTotal) : litros/tals.length;
+        if(!mapa[op]) mapa[op]={};
+        if(!mapa[op][t]) mapa[op][t]={total:0,totalArea:0,count:0,temArea:false};
+        mapa[op][t].total += litrosTal;
+        mapa[op][t].count++;
+        if(areaMap[t]){ mapa[op][t].totalArea += areaMap[t]; mapa[op][t].temArea=true; }
+      });
+    });
+    const tals=[...new Set(dadosTalhao.flatMap(r=>getTalhoes(r)))].sort();
+    const temArea=tals.some(t=>areaMap[t]);
+    const thS='padding:7px 9px;font-size:10px;text-transform:uppercase;font-weight:600;color:var(--tx3);border-bottom:2px solid var(--bd);white-space:nowrap';
+    const tdS='padding:7px 9px;font-size:11px;border-bottom:1px solid var(--bd);text-align:center';
+    const thead=`<tr><th style="${thS};text-align:left">Operação</th>${tals.map(t=>{
+      const aLabel=areaMap[t]?`<div style="font-size:9px;color:var(--tx3);font-weight:400">${areaMap[t]} ha</div>`:'';
+      return `<th style="${thS}">${t}${aLabel}</th>`;
+    }).join('')}</tr>`;
+    const tbody=ops.map(op=>{
+      const cells=tals.map(t=>{
+        const v=mapa[op]&&mapa[op][t];
+        if(!v) return `<td style="${tdS};color:var(--bd)">—</td>`;
+        const media=v.total/v.count;
+        const lha=areaMap[t]?`<div style="font-size:9px;color:var(--verde);font-weight:700">${(v.total/areaMap[t]).toLocaleString('pt-BR',{maximumFractionDigits:1})} L/ha</div>`:'';
+        return `<td style="${tdS}"><strong>${media.toLocaleString('pt-BR',{maximumFractionDigits:1})} L</strong><div style="font-size:9px;color:var(--tx3)">${v.count}x</div>${lha}</td>`;
+      }).join('');
+      return `<tr><td style="${tdS};text-align:left;font-weight:500">${op}</td>${cells}</tr>`;
+    }).join('');
+    // Linha de totais por talhão
+    const tfS='padding:7px 9px;font-size:11px;border-top:2px solid var(--bd);font-weight:700;text-align:center;background:var(--verde-bg)';
+    const tfoot=`<tr>
+      <td style="${tfS};text-align:left;color:var(--verde-tx)">TOTAL GERAL</td>
+      ${tals.map(t=>{
+        let totalL=0, totalCount=0;
+        ops.forEach(op=>{ const v=mapa[op]&&mapa[op][t]; if(v){totalL+=v.total;totalCount+=v.count;} });
+        if(totalCount===0) return `<td style="${tfS};color:var(--bd)">—</td>`;
+        const lha=areaMap[t]?`<div style="font-size:9px;color:var(--verde);font-weight:700">${(totalL/areaMap[t]).toLocaleString('pt-BR',{maximumFractionDigits:1})} L/ha total</div>`:'';
+        return `<td style="${tfS}"><span style="color:var(--verde)">${totalL.toLocaleString('pt-BR',{maximumFractionDigits:1})} L</span>${lha}</td>`;
+      }).join('')}
+    </tr>`;
+    const subtitulo=temArea
+      ? 'Bold = L atribuídos ao talhão · <span style="color:var(--verde);font-weight:700">verde</span> = L/ha — múltiplos talhões: litros divididos proporcionalmente pela área'
+      : 'Litros por talhão — cadastre área no Config para ver L/ha';
+    document.getElementById('painel-lista').innerHTML=`
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:3px">📋 Operação × Talhão</div>
+      <div style="font-size:10px;color:var(--tx3);margin-bottom:10px">${subtitulo}</div>
+      <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;min-width:280px">
+          <thead>${thead}</thead><tbody>${tbody}</tbody><tfoot>${tfoot}</tfoot>
+        </table>
+      </div>`;
+  }else{
+    document.getElementById('painel-lista').innerHTML=`
+      <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:6px">📋 Operação × Talhão</div>
+      <p style="font-size:12px;color:var(--tx3);margin:0">Cadastre talhões no Config e associe aos abastecimentos para ver esta tabela.</p>`;
+  }
+}
+
+function exportarPDF(){
+  renderPainel();
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const fz=document.getElementById('painel-fazenda').value;
+  const dataIni=document.getElementById('painel-data-ini').value;
+  const dataFim=document.getElementById('painel-data-fim').value;
+  const bemSel=document.getElementById('painel-bem').value;
+  const dados=hist.filter(r=>{
+    if(fz&&r.fazenda!==fz)return false;
+    if(bemSel&&(r.bem||'').trim()!==bemSel)return false;
+    if(dataIni||dataFim){const d=r.data||'';if(dataIni&&d&&d<dataIni)return false;if(dataFim&&d&&d>dataFim)return false;}
+    return true;
+  });
+  const bensNoFiltro=new Set(dados.filter(r=>r.bem).map(r=>r.bem.trim().toUpperCase()));
+  const totalL=dados.reduce((s,r)=>s+(parseFloat(r.litros)||0),0);
+  const fmtN=(n,dec=1)=>n.toLocaleString('pt-BR',{maximumFractionDigits:dec});
+  const periodo=[
+    fz||'Todas as fazendas',
+    bemSel?'Bem: '+bemSel:'',
+    dataIni?'De: '+dataIni.split('-').reverse().join('/'):'',
+    dataFim?'Até: '+dataFim.split('-').reverse().join('/'):'',
+    'Gerado em '+new Date().toLocaleString('pt-BR'),
+  ].filter(Boolean).join(' · ');
+
+  // ── Consumo por Operação ──
+  const opG={};
+  dados.forEach(r=>{if(r.operacao){if(!opG[r.operacao])opG[r.operacao]={t:0,c:0};opG[r.operacao].t+=(parseFloat(r.litros)||0);opG[r.operacao].c++;}});
+  const opRows=Object.entries(opG).sort((a,b)=>b[1].t-a[1].t)
+    .map(([op,v])=>`<tr><td>${op}</td><td>${v.c}</td><td>${fmtN(v.t)} L</td><td>${fmtN(v.t/v.c)} L</td></tr>`).join('');
+
+  // ── Eficiência por Bem (PDF) — lógica: total litros ÷ (hodhor_final − hodhor_inicial) ──
+  const bemHM={};
+  dados.filter(r=>r.bem&&r.hodhor).forEach(r=>{
+    const k=r.bem.trim().toUpperCase();
+    if(!bemHM[k])bemHM[k]={tipo:r.tipo,bemOrig:r.bem.trim(),hodhors:[],totalL:0,count:0};
+    const hod=parseFloat(r.hodhor);
+    if(!isNaN(hod)&&hod>0){
+      bemHM[k].hodhors.push(hod);
+      bemHM[k].totalL+=(parseFloat(r.litros)||0);
+    }
+    bemHM[k].count++;
+  });
+  const efRows=Object.entries(bemHM)
+    .filter(([k])=>bensNoFiltro.has(k))
+    .map(([k,{tipo,bemOrig,hodhors,totalL:tL,count}])=>{
+      const usaKm=USA_HODOMETRO.has(tipo);
+      let efCol='—';
+      let obsCol='Sem horímetro suficiente';
+      if(hodhors.length>=2){
+        const hodMin=Math.min(...hodhors);
+        const hodMax=Math.max(...hodhors);
+        const totalHoras=hodMax-hodMin;
+        if(totalHoras>0&&tL>0){
+          const val=usaKm?totalHoras/tL:tL/totalHoras;
+          if(isFinite(val)&&val>0&&(usaKm?val<=30:val<=150)){
+            efCol=fmtN(val,2)+' '+(usaKm?'km/L':'L/h');
+            obsCol=(usaKm?fmtN(totalHoras,0)+' km ÷ ':fmtN(tL,0)+' L ÷ ')+(usaKm?fmtN(tL,0)+' L':fmtN(totalHoras,1)+' h')+' · '+hodhors.length+' abastec.';
+          }
+        }
+      }else if(hodhors.length===1){
+        efCol='—';
+        obsCol='Apenas 1 leitura (necessário mínimo 2)';
+      }else{
+        efCol=fmtN(tL/count,1)+' L/abast.';
+        obsCol='Sem horímetro registrado';
+      }
+      return `<tr><td>${bemOrig}</td><td>${tipo}</td><td>${efCol}</td><td>${obsCol}</td></tr>`;
+    }).join('');
+
+  // ── Custo do diesel (PDF) ──
+  const RC=resumoCustos(dados);
+  let custoSection='', custoKpi='';
+  if(RC.c.precoGlobal!=null && RC.litrosComCusto>0){
+    custoKpi=`<div class="kpi"><div class="kpi-val">${fmtR(RC.total)}</div><div class="kpi-lbl">Custo do diesel</div></div>
+    <div class="kpi"><div class="kpi-val">${fmtR(RC.total/RC.litrosComCusto)}</div><div class="kpi-lbl">Custo médio / litro</div></div>`;
+    const tab=(t,l)=>`<table><thead><tr><th>${t}</th><th>Litros</th><th>Custo</th><th>R$/L</th></tr></thead><tbody>${l.map(([k,x])=>`<tr><td>${escHtml(k)}</td><td>${fmtN(x.l)} L</td><td>${fmtR(x.v)}</td><td>${fmtR(x.v/x.l)}</td></tr>`).join('')}</tbody></table>`;
+    custoSection=`<h2>💰 Custo do diesel</h2>${RC.semPreco?`<p style="font-size:9pt;color:#E65100">${RC.semPreco} abastecimento(s) sem preço.</p>`:''}${tab('Bem',RC.porBem)}${tab('Fazenda',RC.porFaz)}${tab('Operação',RC.porOp)}`;
+  }
+
+  // ── Tabela Operação × Talhão ──
+  const getTals=r=>Array.isArray(r.talhao)?r.talhao.filter(t=>t&&t!==NAO_SE_APLICA):(r.talhao&&r.talhao!==NAO_SE_APLICA?[r.talhao]:[]);
+  const dadosTal=dados.filter(r=>getTals(r).length>0&&r.operacao);
+  let talhaoSection='';
+  if(dadosTal.length){
+    const ops=[...new Set(dadosTal.map(r=>r.operacao))].sort();
+    const tals=[...new Set(dadosTal.flatMap(r=>getTals(r)))].sort();
+    // Mapa áreas
+    const areaMap={};
+    const fazsParaLer=fz?[fz]:LISTAS.fazendas;
+    fazsParaLer.forEach(fa=>{(TALHOES[fa]||[]).forEach(t=>{const nm=typeof t==='object'?t.nome:t;const ar=typeof t==='object'&&t.area?parseFloat(t.area):null;if(ar)areaMap[nm]=ar;});});
+    const mapa={};
+    dadosTal.forEach(r=>{
+      const ts=getTals(r);const litros=parseFloat(r.litros)||0;
+      const areas=ts.map(t=>areaMap[t]||null);
+      const areaTotal=areas.every(a=>a!==null)?areas.reduce((s,a)=>s+a,0):null;
+      ts.forEach((t,i)=>{
+        const lt=areaTotal?litros*(areas[i]/areaTotal):litros/ts.length;
+        if(!mapa[r.operacao])mapa[r.operacao]={};
+        if(!mapa[r.operacao][t])mapa[r.operacao][t]={total:0,count:0};
+        mapa[r.operacao][t].total+=lt;
+        mapa[r.operacao][t].count++;
+      });
+    });
+    const thTal=`<tr><th>Operação</th>${tals.map(t=>`<th>${t}${areaMap[t]?' ('+areaMap[t]+' ha)':''}</th>`).join('')}<th>Total</th></tr>`;
+    const bdTal=ops.map(op=>{
+      let rowTot=0;
+      const cells=tals.map(t=>{
+        const v=mapa[op]&&mapa[op][t];
+        if(!v)return '<td>—</td>';
+        rowTot+=v.total;
+        const lha=areaMap[t]?`<br><small>${fmtN(v.total/areaMap[t],1)} L/ha</small>`:'';
+        return `<td>${fmtN(v.total)} L${lha}</td>`;
+      }).join('');
+      return `<tr><td><b>${op}</b></td>${cells}<td><b>${fmtN(rowTot)} L</b></td></tr>`;
+    }).join('');
+    // Linha de total por talhão
+    const totTal=`<tr style="background:#D8F3DC;font-weight:bold"><td>TOTAL</td>${tals.map(t=>{
+      let tot=0;ops.forEach(op=>{if(mapa[op]&&mapa[op][t])tot+=mapa[op][t].total;});
+      const lha=areaMap[t]?`<br><small>${fmtN(tot/areaMap[t],1)} L/ha</small>`:'';
+      return `<td>${fmtN(tot)} L${lha}</td>`;
+    }).join('')}<td>${fmtN(ops.reduce((s,op)=>s+(tals.reduce((ss,t)=>ss+(mapa[op]&&mapa[op][t]?mapa[op][t].total:0),0)),0))} L</td></tr>`;
+    talhaoSection=`<h2>📋 Operação × Talhão</h2>
+    <table><thead>${thTal}</thead><tbody>${bdTal}</tbody><tfoot>${totTal}</tfoot></table>`;
+  }
+
+  const html=`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8">
+  <title>Análise de Abastecimento — Agro Lazarini</title>
+  <style>
+    body{font-family:Arial,sans-serif;font-size:11pt;margin:15mm;color:#1C1C1C}
+    h1{font-size:18pt;color:#2D6A4F;margin:0 0 4px}
+    .sub{font-size:9pt;color:#777;margin-bottom:20px}
+    h2{font-size:13pt;color:#1B4332;border-bottom:2px solid #2D6A4F;padding-bottom:4px;margin:24px 0 10px;page-break-before:auto}
+    .kpis{display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+    .kpi{border:1px solid #ccc;border-radius:8px;padding:10px 18px;text-align:center;min-width:110px}
+    .kpi-val{font-size:20pt;font-weight:bold;color:#2D6A4F}
+    .kpi-lbl{font-size:8pt;color:#777;text-transform:uppercase}
+    table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:10pt}
+    th{background:#1B4332;color:#fff;padding:7px 9px;text-align:left}
+    td{padding:6px 9px;border-bottom:1px solid #eee;vertical-align:top}
+    tr:nth-child(even) td{background:#f9f9f9}
+    tfoot td{background:#D8F3DC;font-weight:bold;border-top:2px solid #2D6A4F}
+    small{color:#2D6A4F;font-size:8pt}
+    @page{margin:12mm;size:A4}
+    @media print{body{margin:0};h2{page-break-before:auto}}
+  </style></head><body>
+  <h1>⛽ Análise de Abastecimento</h1>
+  <div class="sub">${periodo}</div>
+  <div class="kpis">
+    <div class="kpi"><div class="kpi-val">${fmtN(totalL)} L</div><div class="kpi-lbl">Total de Litros</div></div>
+    <div class="kpi"><div class="kpi-val">${dados.length}</div><div class="kpi-lbl">Abastecimentos</div></div>
+    <div class="kpi"><div class="kpi-val">${dados.length?fmtN(totalL/dados.length):0} L</div><div class="kpi-lbl">Média/abastecimento</div></div>
+    ${custoKpi}
+  </div>
+  ${custoSection}
+  <h2>📊 Consumo por Operação</h2>
+  <table><thead><tr><th>Operação</th><th>Abastecimentos</th><th>Total Litros</th><th>Média/abastec.</th></tr></thead>
+  <tbody>${opRows}</tbody></table>
+  <h2>⚡ Eficiência por Bem</h2>
+  <table><thead><tr><th>Bem</th><th>Tipo</th><th>Eficiência</th><th>Observação</th></tr></thead>
+  <tbody>${efRows}</tbody></table>
+  ${talhaoSection}
+  </body></html>`;
+
+  // Visualização dentro do próprio app (pop-up costuma ser bloqueado em celular/PWA)
+  const antigo=document.getElementById('pdf-overlay'); if(antigo) antigo.remove();
+  const ov=document.createElement('div');
+  ov.id='pdf-overlay';
+  ov.style.cssText='position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column';
+  ov.innerHTML=`<div style="display:flex;gap:8px;padding:10px;background:#1B4332;align-items:center">
+    <button id="pdf-print" style="flex:1;background:#fff;color:#1B4332;border:none;border-radius:8px;padding:11px;font-size:14px;font-weight:700">🖨️ Imprimir / Salvar PDF</button>
+    <button id="pdf-close" style="background:transparent;color:#fff;border:1.5px solid #fff;border-radius:8px;padding:10px 14px;font-size:14px">✕ Fechar</button>
+  </div><iframe id="pdf-frame" style="flex:1;border:none;width:100%"></iframe>`;
+  document.body.appendChild(ov);
+  const fr=document.getElementById('pdf-frame');
+  fr.srcdoc=html;
+  document.getElementById('pdf-close').onclick=()=>ov.remove();
+  document.getElementById('pdf-print').onclick=()=>{
+    try{ fr.contentWindow.focus(); fr.contentWindow.print(); }
+    catch(e){ alert('Não foi possível abrir a impressão neste aparelho. Tente pelo computador.'); }
+  };
+}
+
+function maiorConsumidorBem(dados){
+  const m={};dados.forEach(r=>{if(r.bem)m[r.bem]=(m[r.bem]||0)+(parseFloat(r.litros)||0);});
+  const top=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+  if(!top) return '—';
+  const n=top[0];
+  const partes=n.split(' ');
+  return partes.length>3?partes.slice(0,3).join(' ')+'…':n;
+}
+
+function maiorOperacao(dados){
+  const m={};dados.forEach(r=>{if(r.operacao)m[r.operacao]=(m[r.operacao]||0)+1;});
+  const top=Object.entries(m).sort((a,b)=>b[1]-a[1])[0];
+  return top?top[0]:'—';
+}
+
+// ══════════ GRÁFICOS (Canvas) ══════════
+const CHART_COLORS=['#2D6A4F','#40916C','#74C69D','#95D5B2','#E9C46A','#F4A261','#BC6C25','#1B4332'];
+function getCorCSS(varName){
+  return (getComputedStyle(document.documentElement).getPropertyValue(varName)||'#2D6A4F').trim();
+}
+function roundRectPath(ctx,x,y,w,h,r){
+  r=Math.max(0,Math.min(r,h/2,w>0?w/2:r));
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function desenharDonut(canvas,dados){
+  if(!canvas) return;
+  const dpr=window.devicePixelRatio||1;
+  const size=canvas.clientWidth||130;
+  canvas.width=Math.round(size*dpr); canvas.height=Math.round(size*dpr);
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,size,size);
+  const total=dados.reduce((s,d)=>s+d.valor,0);
+  const cx=size/2, cy=size/2, rOut=size/2-3, rIn=rOut*0.6;
+  if(!total){
+    ctx.beginPath();ctx.arc(cx,cy,rOut,0,Math.PI*2);ctx.fillStyle=getCorCSS('--bd');ctx.fill();
+  }else{
+    let ang=-Math.PI/2;
+    dados.forEach(d=>{
+      const next=ang+(d.valor/total)*Math.PI*2;
+      ctx.beginPath();
+      ctx.moveTo(cx,cy);
+      ctx.arc(cx,cy,rOut,ang,next);
+      ctx.closePath();
+      ctx.fillStyle=d.cor;
+      ctx.fill();
+      ang=next;
+    });
+  }
+  ctx.beginPath();ctx.arc(cx,cy,rIn,0,Math.PI*2);ctx.fillStyle=getCorCSS('--sf');ctx.fill();
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=getCorCSS('--tx');
+  ctx.font='700 14px -apple-system,BlinkMacSystemFont,sans-serif';
+  ctx.fillText(total?total.toLocaleString('pt-BR',{maximumFractionDigits:0}):'0',cx,cy-7);
+  ctx.fillStyle=getCorCSS('--tx3');
+  ctx.font='500 9px -apple-system,BlinkMacSystemFont,sans-serif';
+  ctx.fillText('litros',cx,cy+9);
+}
+function desenharBarras(canvas,dados,cor){
+  if(!canvas) return;
+  const dpr=window.devicePixelRatio||1;
+  const cssW=canvas.clientWidth||280;
+  const rowH=34;
+  const cssH=Math.max(dados.length,1)*rowH;
+  canvas.style.height=cssH+'px';
+  canvas.width=Math.round(cssW*dpr); canvas.height=Math.round(cssH*dpr);
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  if(!dados.length) return;
+  const max=Math.max(...dados.map(d=>d.valor),1);
+  const tx=getCorCSS('--tx'), tx3=getCorCSS('--tx3'), bd=getCorCSS('--bd');
+  dados.forEach((d,i)=>{
+    const y=i*rowH;
+    const barY=y+18, barH=9;
+    const w=Math.max((d.valor/max)*cssW,4);
+    roundRectPath(ctx,0,barY,cssW,barH,4.5); ctx.fillStyle=bd; ctx.fill();
+    roundRectPath(ctx,0,barY,w,barH,4.5); ctx.fillStyle=cor; ctx.fill();
+    ctx.font='600 11px -apple-system,BlinkMacSystemFont,sans-serif';
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillStyle=tx;
+    let label=d.label.length>30?d.label.slice(0,28)+'…':d.label;
+    ctx.fillText(label,0,y+12);
+    ctx.font='500 10px -apple-system,BlinkMacSystemFont,sans-serif';
+    ctx.textAlign='right';
+    ctx.fillStyle=tx3;
+    ctx.fillText(d.valor.toLocaleString('pt-BR',{maximumFractionDigits:1})+' L',cssW,y+12);
+  });
+}
+function desenharBarrasMedia(canvas,dados,cor){
+  // Igual a desenharBarras mas mostra "média L (Nx)" com contagem
+  if(!canvas) return;
+  const dpr=window.devicePixelRatio||1;
+  const cssW=canvas.clientWidth||280;
+  const rowH=36;
+  const cssH=Math.max(dados.length,1)*rowH;
+  canvas.style.height=cssH+'px';
+  canvas.width=Math.round(cssW*dpr); canvas.height=Math.round(cssH*dpr);
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  if(!dados.length) return;
+  const max=Math.max(...dados.map(d=>d.valor),1);
+  const tx=getCorCSS('--tx'), tx3=getCorCSS('--tx3'), bd=getCorCSS('--bd');
+  dados.forEach((d,i)=>{
+    const y=i*rowH;
+    const barY=y+19, barH=9;
+    const w=Math.max((d.valor/max)*cssW,4);
+    roundRectPath(ctx,0,barY,cssW,barH,4.5); ctx.fillStyle=bd; ctx.fill();
+    roundRectPath(ctx,0,barY,w,barH,4.5); ctx.fillStyle=cor; ctx.fill();
+    ctx.font='600 11px -apple-system,BlinkMacSystemFont,sans-serif';
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    ctx.fillStyle=tx;
+    let label=d.label.length>28?d.label.slice(0,26)+'…':d.label;
+    ctx.fillText(label,0,y+12);
+    ctx.font='500 10px -apple-system,BlinkMacSystemFont,sans-serif';
+    ctx.textAlign='right';
+    ctx.fillStyle=tx3;
+    const n=d.count||'';
+    ctx.fillText(d.valor.toLocaleString('pt-BR',{maximumFractionDigits:1})+' L'+(n?' ('+n+'x)':''),cssW,y+12);
+  });
+}
+window.addEventListener('resize',()=>{
+  clearTimeout(window._painelResizeT);
+  window._painelResizeT=setTimeout(()=>{
+    if(document.getElementById('tabcontent-analise').classList.contains('active')) renderPainel();
+  },200);
+});
+
+// ══════════ EXPORTAR ══════════
+function atualizarTagsExport(){
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const filFazenda=(document.getElementById('exp-fil-fazenda')||{}).value||'';  const dataIni=(document.getElementById('exp-data-ini')||{}).value||'';  const dataFim=(document.getElementById('exp-data-fim')||{}).value||'';  const dados=filtrarParaExport(hist,filFazenda,dataIni,dataFim);
+  const tags=[];
+  if(filFazenda) tags.push('Fazenda: '+filFazenda);
+  if(dataIni) tags.push('De: '+dataIni.split('-').reverse().join('/'));
+  if(dataFim) tags.push('Até: '+dataFim.split('-').reverse().join('/'));
+  const tagsEl=document.getElementById('exp-tags');
+  if(tagsEl) tagsEl.innerHTML=tags.map(t=>`<span class="export-filter-tag">✓ ${t}</span>`).join('');
+  const countEl=document.getElementById('exp-count');
+  if(countEl) countEl.textContent=dados.length+' registro'+(dados.length!==1?'s':'')+' serão exportados';
+}
+
+function filtrarParaExport(hist,filFazenda,dataIni,dataFim){
+  return hist.filter(r=>{
+    if(filFazenda && r.fazenda!==filFazenda) return false;
+    if(dataIni||dataFim){const d=r.data||'';if(dataIni&&d&&d<dataIni)return false;if(dataFim&&d&&d>dataFim)return false;}
+    return true;
+  });
+}
+
+function exportarCSVFiltrado(){
+  const hist=JSON.parse(localStorage.getItem('abast_hist')||'[]');
+  const filFazenda=(document.getElementById('exp-fil-fazenda')||{}).value||'';
+  const dataIni=(document.getElementById('exp-data-ini')||{}).value||'';
+  const dataFim=(document.getElementById('exp-data-fim')||{}).value||'';
+  const dados=filtrarParaExport(hist,filFazenda,dataIni,dataFim).sort((a,b)=>new Date(a.dataHora)-new Date(b.dataHora));
+  if(!dados.length){alert('Nenhum registro para exportar.');return;}
+  const CUx=calcularCustos();
+  dados.forEach(r=>{ const v=custoDoAbast(CUx,r); r._custo=v==null?'':(Math.round(v*100)/100).toFixed(2).replace('.',','); r._custoNum=v||0; });
+
+  const cols=[
+    {key:'dataHora',  label:'Data/Hora do Registro', fmt:v=>v?new Date(v).toLocaleString('pt-BR'):''},
+    {key:'fazenda',   label:'Fazenda'},
+    {key:'talhao', label:'Talhão', fmt:v=>Array.isArray(v)?v.join(', '):(v||NAO_SE_APLICA)},
+    {key:'dataFormatada', label:'Data'},
+    {key:'responsavel',   label:'Responsável'},
+    {key:'tipo',      label:'Tipo de Bem'},
+    {key:'bem',       label:'Bem'},
+    {key:'operacao',  label:'Operação'},
+    {key:'hodhor',    label:'Horímetro/Hodômetro'},
+    {key:'litros',    label:'Litros (L)', isNum:true},
+    {key:'_custo',    label:'Custo estimado (R$)', isNum:true},
+  ];
+
+  const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+  // Título e subtítulo
+  const periodoStr=[
+    filFazenda?'Fazenda: '+filFazenda:'Todas as fazendas',
+    dataIni?'De: '+dataIni.split('-').reverse().join('/'):'',
+    dataFim?'Até: '+dataFim.split('-').reverse().join('/'):'',
+  ].filter(Boolean).join(' · ');
+  const dateTag=new Date().toLocaleDateString('pt-BR').replace(/\//g,'-');
+
+  // Estilo embutido — funciona no Excel ao abrir HTML
+  const verde='#2D6A4F'; const verdeBg='#D8F3DC'; const header='#1B4332'; const altRow='#F5FBF6';
+  const thStyle=`background:${header};color:#fff;font-weight:bold;padding:7px 10px;border:1px solid #999;font-size:11pt;white-space:nowrap`;
+  const tdBaseStyle=`padding:6px 10px;border:1px solid #ccc;font-size:10.5pt;vertical-align:middle`;
+
+  const thead=`<tr>${cols.map(c=>`<th style="${thStyle}">${esc(c.label)}</th>`).join('')}</tr>`;
+  const tbody=dados.map((r,i)=>{
+    const bg=i%2===0?'#fff':altRow;
+    const cells=cols.map(c=>{
+      const raw=c.fmt?c.fmt(r[c.key]):(r[c.key]||'');
+      const numAttr=c.isNum?' x:num=""':'';
+      return `<td style="${tdBaseStyle};background:${bg}"${numAttr}>${esc(raw)}</td>`;
+    }).join('');
+    return `<tr>${cells}</tr>`;
+  }).join('');
+
+  // Linha de totais no rodapé
+  const totalLitros=dados.reduce((s,r)=>s+(parseFloat(r.litros)||0),0);
+  const rodape=`<tr>${cols.map((c,i)=>{
+    if(i===0) return `<td style="${tdBaseStyle};background:#E8F4FB;font-weight:bold">TOTAL — ${dados.length} registros</td>`;
+    if(c.key==='_custo') return `<td style="${tdBaseStyle};background:#E8F4FB;font-weight:bold">${dados.reduce((s,r)=>s+r._custoNum,0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>`;
+    if(c.isNum) return `<td style="${tdBaseStyle};background:#E8F4FB;font-weight:bold">${totalLitros.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})}</td>`;
+    return `<td style="${tdBaseStyle};background:#E8F4FB"></td>`;
+  }).join('')}</tr>`;
+
+  const html=`<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+  xmlns:x="urn:schemas-microsoft-com:office:excel"
+  xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+<Worksheet ss:Name="Abastecimentos">
+<Table>
+</Table>
+</Worksheet>
+</Workbook>`;
+  // Fallback para HTML simples que o Excel abre bem:
+  const htmlSimple=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="UTF-8">
+<!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet>
+<x:Name>Abastecimentos</x:Name>
+<x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
+</x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+</head><body>
+<p style="font-family:Arial;font-size:13pt;font-weight:bold;color:${verde}">Agro Lazarini — Registros de Abastecimento</p>
+<p style="font-family:Arial;font-size:9pt;color:#555">${esc(periodoStr)} &nbsp;·&nbsp; Exportado em ${new Date().toLocaleString('pt-BR')}</p>
+<table border="1" style="font-family:Arial;border-collapse:collapse">
+  <thead>${thead}</thead>
+  <tbody>${tbody}${rodape}</tbody>
+</table>
+</body></html>`;
+
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([htmlSimple],{type:'application/vnd.ms-excel;charset=utf-8'}));
+  a.download='abastecimentos_'+(filFazenda||'todos')+'_'+dateTag+'.xls';
+  a.click();
+}
+
+// ══════════ INIT ══════════
+iniciarHistoricoMain();
+</script>
+
+<!-- ═══════ SINCRONIZAÇÃO ONLINE (Firebase) ═══════ -->
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js';
+import { getDatabase, ref, set, onValue, get, remove } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js';
+import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
+
+// Config embutida — todos os celulares conectam automaticamente
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBibuKa7STpnpgCEH9YaeJ2Fnw4-9HHyFs",
+  authDomain: "abastecimento---agro-lazarini.firebaseapp.com",
+  databaseURL: "https://abastecimento---agro-lazarini-default-rtdb.firebaseio.com",
+  projectId: "abastecimento---agro-lazarini",
+  storageBucket: "abastecimento---agro-lazarini.firebasestorage.app",
+  messagingSenderId: "834315143286",
+  appId: "1:834315143286:web:cd0701532a3207a55f7757"
+};
+
+window.SYNC = { ativo:false };
+
+function atualizarStatusSync(){
+  const el = document.getElementById('sync-status');
+  if(!el) return;
+  const pend = JSON.parse(localStorage.getItem('abast_pendentes')||'[]').length;
+  if(!window.SYNC.ativo){
+    el.innerHTML = '⚪ Conectando ao Firebase...';
+  } else if(!navigator.onLine){
+    el.innerHTML = `🟡 Offline${pend>0?` — ${pend} registro(s) aguardando envio`:' — registros serão enviados ao reconectar'}`;
+  } else {
+    el.innerHTML = `🟢 Online e sincronizado${pend>0?` (enviando ${pend} pendente(s)...)`:''}`;
+  }
+}
+window.atualizarStatusSync = atualizarStatusSync;
+
+function adicionarPendente(reg){
+  const p = JSON.parse(localStorage.getItem('abast_pendentes')||'[]');
+  if(!p.find(x=>x.id===reg.id)) p.push(reg);
+  localStorage.setItem('abast_pendentes', JSON.stringify(p));
+}
+
+window.enviarParaFirebase = async function(reg){
+  if(!window.SYNC.ativo){ adicionarPendente(reg); atualizarStatusSync(); return; }
+  try{ await set(ref(window.SYNC.db,'abastecimentos/'+reg.id), reg); }
+  catch(e){ adicionarPendente(reg); }
+  atualizarStatusSync();
+};
+
+window.sincronizarPendentes = async function(){
+  if(!window.SYNC.ativo) return;
+  let p = JSON.parse(localStorage.getItem('abast_pendentes')||'[]');
+  const restantes=[];
+  for(const reg of p){
+    try{ await set(ref(window.SYNC.db,'abastecimentos/'+reg.id), reg); }
+    catch(e){ restantes.push(reg); }
+  }
+  localStorage.setItem('abast_pendentes', JSON.stringify(restantes));
+  atualizarStatusSync();
+};
+
+// Salva uma chave de config no Firebase
+window.salvarConfigRemoto = async function(chave, valor){
+  if(!window.SYNC.ativo) return;
+  try{ await set(ref(window.SYNC.db,'config/'+chave), JSON.stringify(valor)); }
+  catch(e){ console.warn('Erro ao salvar config remoto:', e); }
+};
+
+// Remove um abastecimento do Firebase
+window.excluirDoFirebase = async function(id){
+  if(!window.SYNC.ativo) return;
+  try{ await remove(ref(window.SYNC.db,'abastecimentos/'+id)); }
+  catch(e){ console.warn('Erro ao excluir do Firebase:', e); }
+};
+
+// Estoque: um nó por lançamento (evita sobrescrever entre dispositivos)
+window.salvarEstoqueRemoto = async function(e){
+  if(!window.SYNC.ativo) return;
+  try{
+    const c = Object.assign({}, e); delete c.pend;
+    await set(ref(window.SYNC.db,'config/estoque/'+e.id), JSON.stringify(c));
+    const i = window.ESTOQUE.findIndex(x=>x.id===e.id);
+    if(i>=0){ delete window.ESTOQUE[i].pend; localStorage.setItem('abast_estoque', JSON.stringify(window.ESTOQUE)); }
+  }catch(err){ console.warn('Erro ao salvar estoque remoto:', err); }
+};
+window.excluirEstoqueRemoto = async function(id){
+  if(!window.SYNC.ativo) return;
+  try{ await remove(ref(window.SYNC.db,'config/estoque/'+id)); }
+  catch(err){ console.warn('Erro ao excluir estoque remoto:', err); }
+};
+
+// Escuta mudanças de config vindas de outros dispositivos
+function escutarConfigRemoto(){
+  onValue(ref(window.SYNC.db,'config'), snap=>{
+    const remoto = snap.val();
+    if(!remoto) return;
+    let atualizado = false;
+    try{
+      if(remoto.talhoes){
+        const novo = JSON.parse(remoto.talhoes);
+        // Substituição total: limpa e re-popula o objeto
+        Object.keys(window.TALHOES).forEach(k=>delete window.TALHOES[k]);
+        Object.assign(window.TALHOES, novo);
+        localStorage.setItem('abast_talhoes', JSON.stringify(window.TALHOES));
+        atualizado = true;
+      }
+      if(remoto.bens){
+        const novo = JSON.parse(remoto.bens);
+        Object.keys(window.BENS).forEach(k=>delete window.BENS[k]);
+        Object.assign(window.BENS, novo);
+        localStorage.setItem('abast_bens', JSON.stringify(window.BENS));
+        atualizado = true;
+      }
+      if(remoto.listas){
+        const novo = JSON.parse(remoto.listas);
+        Object.keys(window.LISTAS).forEach(k=>delete window.LISTAS[k]);
+        Object.assign(window.LISTAS, novo);
+        localStorage.setItem('abast_listas', JSON.stringify(window.LISTAS));
+        atualizado = true;
+      }
+      const remEst = [];
+      Object.values(remoto.estoque||{}).forEach(v=>{ try{ remEst.push(JSON.parse(v)); }catch(_){} });
+      const ids = new Set(remEst.map(x=>x.id));
+      const pend = window.ESTOQUE.filter(x=>x.pend && !ids.has(x.id));
+      pend.forEach(x=>window.salvarEstoqueRemoto(x));
+      window.ESTOQUE.length = 0;
+      remEst.concat(pend).forEach(x=>window.ESTOQUE.push(x));
+      localStorage.setItem('abast_estoque', JSON.stringify(window.ESTOQUE));
+      atualizado = true;
+    }catch(e){ console.warn('Erro ao aplicar config remoto:', e); }
+    if(atualizado && typeof window.onSyncUpdate==='function') window.onSyncUpdate();
+  }, err=>{ console.warn('Erro ao ouvir config remoto:', err); });
+}
+
+// Escuta abastecimentos remotos
+function escutarRemoto(){
+  onValue(ref(window.SYNC.db,'abastecimentos'), snap=>{
+    const remoto = snap.val()||{};
+    const remotos = Object.values(remoto).filter(r=>r&&r.id);
+    if(!remotos.length){ atualizarStatusSync(); return; }
+    let hist = JSON.parse(localStorage.getItem('abast_hist')||'[]');
+    // Mapa local: id → índice no array
+    const localIdx = {};
+    hist.forEach((r,i)=>{ if(r.id) localIdx[r.id]=i; });
+    let mudou = false;
+    remotos.forEach(r=>{
+      if(localIdx[r.id]===undefined){
+        // Registro novo — adiciona
+        hist.push(r); mudou=true;
+      } else {
+        // Registro existente — atualiza se o remoto for mais recente
+        const local = hist[localIdx[r.id]];
+        const tsRemoto = new Date(r.dataHora||0).getTime();
+        const tsLocal  = new Date(local.dataHora||0).getTime();
+        if(JSON.stringify(r)!==JSON.stringify(local)){
+          hist[localIdx[r.id]] = r; mudou=true;
+        }
+      }
+    });
+    if(mudou){
+      hist.sort((a,b)=>new Date(b.dataHora||0)-new Date(a.dataHora||0));
+      localStorage.setItem('abast_hist', JSON.stringify(hist));
+      if(typeof window.onSyncUpdate==='function') window.onSyncUpdate();
+    }
+    atualizarStatusSync();
+  }, err=>{ console.warn('Erro ao ouvir abastecimentos remotos:', err); });
+}
+
+// Botão Configurar agora só serve para desconectar (config já está embutida)
+window.configurarSync = function(){
+  alert('A sincronização já está configurada automaticamente! Todos os celulares conectam sem precisar colar nada.');
+};
+
+async function initSync(){
+  try{
+    const app = initializeApp(FIREBASE_CONFIG);
+    // Login anônimo: permite fechar o banco para quem não passa pelo app.
+    // Se falhar (login ainda não ativado no Firebase), segue sem login.
+    try{ await signInAnonymously(getAuth(app)); }
+    catch(e){ console.warn('Login anônimo indisponível:', e && e.code); }
+    window.SYNC = { ativo:true, db:getDatabase(app) };
+    escutarRemoto();
+    escutarConfigRemoto();
+    window.sincronizarPendentes();
+  }catch(e){
+    console.warn('Firebase indisponível:', e);
+    window.SYNC = { ativo:false };
+  }
+  atualizarStatusSync();
+}
+
+window.addEventListener('online', ()=>{ atualizarStatusSync(); if(window.SYNC.ativo) window.sincronizarPendentes(); });
+window.addEventListener('offline', atualizarStatusSync);
+setInterval(atualizarStatusSync, 8000);
+initSync();
+</script>
+
+<!-- ═══════ PWA: instalar como app ═══════ -->
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

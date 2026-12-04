@@ -1,7 +1,10 @@
-const CACHE = 'abastecimento-v4';
+const CACHE = 'abastecimento-v5';
 const ARQUIVOS = [
   './',
   './index.html',
+  './abastecimento.html',
+  './manutencao.html',
+  './logo.jpg',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -25,6 +28,8 @@ self.addEventListener('activate', e=>{
 
 self.addEventListener('fetch', e=>{
   if(e.request.method !== 'GET') return;
+  // Só arquivos do próprio app; Firebase e bibliotecas externas vão direto para a rede
+  if(new URL(e.request.url).origin !== self.location.origin) return;
 
   // Network-first: tenta buscar a versão mais nova primeiro.
   // Só usa o cache se estiver offline (a internet falhar).
