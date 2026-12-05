@@ -1,4 +1,4 @@
-const CACHE = 'abastecimento-v5';
+const CACHE = 'abastecimento-v6';
 const ARQUIVOS = [
   './',
   './index.html',

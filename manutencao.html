@@ -316,16 +316,19 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
 <div class="tab-content active" id="tabcontent-novo">
   <div class="page active" id="pg-form">
     <div class="card">
+      <span class="field-label">Fazenda <span class="req">*</span></span>
+      <select class="inp" id="f-fazenda" onchange="renderForm()"></select>
+    </div>
+    <div class="card">
       <span class="field-label">Máquina <span class="req">*</span></span>
       <select class="inp" id="f-tipobem" onchange="renderMaquinasForm()" style="margin-bottom:8px"></select>
-      <select class="inp" id="f-maquina" onchange="sugerirHodhor()"></select>
+      <select class="inp" id="f-maquina" onchange="if(this.value==='__todas'){verTodasMaq=true;renderForm();}else sugerirHodhor()"></select>
+      <p class="hint" id="hint-maqfaz"></p>
       <input class="inp" type="text" id="f-maquina-outra" placeholder="Outra máquina (se não estiver na lista)" style="margin-top:8px;display:none">
     </div>
     <div class="card">
       <span class="field-label">Data <span class="req">*</span></span>
       <input class="inp" type="date" id="f-data">
-      <span class="field-label" style="margin-top:14px">Fazenda</span>
-      <select class="inp" id="f-fazenda"></select>
       <span class="field-label" style="margin-top:14px" id="lbl-hodhor">Horímetro / Hodômetro</span>
       <input class="inp" type="number" inputmode="decimal" step="any" min="0" id="f-hodhor" placeholder="Leitura no dia">
       <p class="hint" id="hint-hodhor"></p>
@@ -517,14 +520,29 @@ function ultimaLeitura(maq){
 }
 
 // ══════════ FORMULÁRIO ══════════
-let tipoSel='';
+let tipoSel='', verTodasMaq=false, fazAnterior='';
+// Máquinas da fazenda = as que já abasteceram ou tiveram manutenção nessa fazenda
+function maquinasDaFazenda(f){
+  const s=new Set(); if(!f) return s;
+  lerLS('abast_hist',[]).forEach(r=>{ if(r.fazenda===f&&r.bem) s.add(String(r.bem).trim()); });
+  getHist().forEach(r=>{ if(r.fazenda===f&&r.maquina) s.add(r.maquina); });
+  return s;
+}
+function bensDaFazendaAtual(){
+  const b=getBens(), f=document.getElementById('f-fazenda').value, s=maquinasDaFazenda(f), out={};
+  Object.keys(b).forEach(t=>{ const l=(b[t]||[]).filter(m=>s.has(m)); if(l.length) out[t]=l; });
+  return out;
+}
 function renderForm(){
-  const b=getBens(); const tsel=document.getElementById('f-tipobem'); const v=tsel.value;
-  tsel.innerHTML=Object.keys(b).filter(t=>(b[t]||[]).length||t!=='COMBOIO').map(t=>`<option>${escHtml(t)}</option>`).join('')+'<option value="OUTRA">OUTRA</option>';
-  if(v) tsel.value=v;
-  renderMaquinasForm();
   const fz=document.getElementById('f-fazenda'); const vf=fz.value;
-  fz.innerHTML='<option value="">—</option>'+getFazendas().map(f=>`<option>${escHtml(f)}</option>`).join(''); if(vf) fz.value=vf;
+  fz.innerHTML='<option value="">Selecione a fazenda...</option>'+getFazendas().map(f=>`<option>${escHtml(f)}</option>`).join(''); if(vf) fz.value=vf;
+  if(fz.value!==fazAnterior){ verTodasMaq=false; fazAnterior=fz.value; }
+  const b=getBens(), daFaz=bensDaFazendaAtual(); const tsel=document.getElementById('f-tipobem'); const v=tsel.value;
+  const tipos=Object.keys(b).filter(t=>daFaz[t] || (verTodasMaq||!Object.keys(daFaz).length) && ((b[t]||[]).length||t!=='COMBOIO'));
+  tsel.innerHTML=tipos.map(t=>`<option>${escHtml(t)}</option>`).join('')+'<option value="OUTRA">OUTRA</option>';
+  tsel.disabled=!fz.value;
+  if(v && [...tsel.options].some(o=>o.value===v)) tsel.value=v;
+  renderMaquinasForm();
   document.getElementById('opts-tipo').innerHTML=TIPOS.map(t=>
     `<label class="opt${tipoSel===t?' selected':''}" onclick='selTipo(this,${JSON.stringify(t)})'><input type="radio" name="tipo"><div class="opt-circle"></div><span class="opt-label">${escHtml(t)}</span></label>`).join('');
 }
@@ -534,9 +552,13 @@ function renderMaquinasForm(){
   if(t==='OUTRA'){ sel.style.display='none'; outra.style.display='block'; }
   else{
     sel.style.display=''; outra.style.display='none';
-    const l=(getBens()[t]||[]);
-    sel.innerHTML='<option value="">Selecione...</option>'+l.map(m=>`<option>${escHtml(m)}</option>`).join('');
+    const f=document.getElementById('f-fazenda').value, todas=(getBens()[t]||[]), daFaz=bensDaFazendaAtual()[t]||[];
+    const filtrado=!!f && !verTodasMaq && daFaz.length>0;
+    const l=filtrado?daFaz:todas;
+    sel.disabled=!f;
+    sel.innerHTML='<option value="">'+(f?'Selecione...':'Escolha a fazenda primeiro')+'</option>'+l.map(m=>`<option>${escHtml(m)}</option>`).join('')+(filtrado?'<option value="__todas">➕ Ver máquinas de outras fazendas</option>':'');
     if(v && l.includes(v)) sel.value=v;
+    document.getElementById('hint-maqfaz').textContent = !f?'' : filtrado ? "Mostrando só as máquinas que já trabalharam nesta fazenda." : (verTodasMaq?'Mostrando todas as máquinas.':'');
   }
   const u=unidadeHod(t);
   document.getElementById('lbl-hodhor').textContent= u==='km'?'Hodômetro (km)':'Horímetro (h)';
@@ -556,6 +578,7 @@ function enviar(){
   const data=document.getElementById('f-data').value;
   const servico=document.getElementById('f-servico').value.trim();
   const responsavel=document.getElementById('f-responsavel').value.trim();
+  if(!document.getElementById('f-fazenda').value){ alert('Selecione a fazenda!'); return; }
   if(!maquina){ alert('Selecione a máquina!'); return; }
   if(!data){ alert('Informe a data!'); return; }
   if(!tipoSel){ alert('Selecione o tipo de manutenção!'); return; }
