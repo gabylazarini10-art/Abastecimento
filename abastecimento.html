@@ -500,7 +500,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <select class="filter-select" id="est-fazenda" style="width:100%;margin-bottom:6px"></select>
       <select class="filter-select" id="est-tipo" style="width:100%;margin-bottom:6px" onchange="atualizarCamposNF()">
         <option value="entrada">Entrada (compra de diesel)</option>
-        <option value="inicial">Saldo inicial (contagem do tanque)</option>
+        <option value="inicial">Contagem do tanque (acerta o saldo)</option>
         <option value="ajuste">Ajuste (+ ou −)</option>
       </select>
       <div style="display:flex;gap:6px;margin-bottom:6px">
@@ -520,7 +520,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;backgrou
       <button class="btn-novo" style="font-size:13px;padding:9px 16px" onclick="adicionarEstoque()">+ Registrar</button>
       <div style="font-size:12px;font-weight:600;margin:14px 0 6px">Últimos movimentos</div>
       <div id="estoque-lista"></div>
-      <p style="font-size:11px;color:var(--tx3);margin-top:8px">O saldo = entradas − litros dos abastecimentos da fazenda a partir da data do primeiro lançamento. Alerta abaixo de 500 L.</p>
+      <p style="font-size:11px;color:var(--tx3);margin-top:8px">O saldo parte da última <b>Contagem do tanque</b> da fazenda: litros contados + entradas − abastecimentos lançados depois dela. Para acertar o saldo com o tanque, use “Contagem do tanque” (não “Entrada”). Alerta abaixo de 500 L.</p>
       <p style="font-size:11px;color:var(--tx3);margin-top:4px">💰 Custo: cada compra com valor da nota entra no <b>custo médio do tanque</b> da fazenda. Cada abastecimento custa os litros × o custo médio do tanque naquele dia. Fazenda sem nenhuma nota usa o preço médio de todas as compras.</p>
     </div>
 
@@ -867,14 +867,38 @@ window.ESTOQUE = ESTOQUE;
 function salvarEstoqueLocal(){ localStorage.setItem('abast_estoque', JSON.stringify(ESTOQUE)); }
 function escHtml(t){ return String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fmtL(n){ return (Math.round(n*10)/10).toLocaleString('pt-BR',{maximumFractionDigits:1}); }
+// Momento de cada lançamento, para ordenar no tempo.
+// Abastecimento: data + hora do registro (se foi no mesmo dia), senão o começo do dia.
+// Movimento de estoque: hora em que foi registrado, se a data escolhida é o próprio dia; senão o começo do dia.
+function diaLocal(ms){ const d=new Date(ms); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function momento(data, ms){
+  data=data||'';
+  if(ms && !isNaN(ms) && diaLocal(ms)===data) return data+'T'+new Date(ms).toTimeString().slice(0,8);
+  return data+'T00:00:00';
+}
+function momentoMov(e){ const ms=parseInt(String(e.id||'').replace(/^e/,''),10); return momento(e.data, ms>1e12?ms:null); }
+function momentoAbast(r){ const ms=r.dataHora?Date.parse(r.dataHora):null; return momento(r.data, ms); }
+// Saldo do tanque: a última CONTAGEM (tipo "inicial") substitui o saldo daquele momento em diante.
+// Depois dela: + entradas/ajustes − abastecimentos registrados depois da contagem.
 function saldoEstoque(faz){
   const movs = ESTOQUE.filter(e=>e.fazenda===faz);
   if(!movs.length) return null;
-  const ini = movs.map(e=>e.data).sort()[0];
-  const entradas = movs.reduce((a,e)=>a+(parseFloat(e.litros)||0),0);
   const hist = JSON.parse(localStorage.getItem('abast_hist')||'[]');
-  const saidas = hist.filter(r=>r.fazenda===faz && (r.data||'')>=ini).reduce((a,r)=>a+(parseFloat(String(r.litros).replace(',','.'))||0),0);
-  return {saldo:entradas-saidas, entradas, saidas, desde:ini};
+  const conts = movs.filter(e=>e.tipo==='inicial').sort((a,b)=>momentoMov(a).localeCompare(momentoMov(b)));
+  const cont = conts[conts.length-1];
+  let ini, base=0, entradas, saidasH;
+  if(cont){
+    const t=momentoMov(cont);
+    base=parseFloat(cont.litros)||0; ini=cont.data;
+    entradas = movs.filter(e=>e!==cont && e.tipo!=='inicial' && momentoMov(e)>t).reduce((a,e)=>a+(parseFloat(e.litros)||0),0);
+    saidasH = hist.filter(r=>r.fazenda===faz && momentoAbast(r)>t);
+  }else{
+    ini = movs.map(e=>e.data).sort()[0];
+    entradas = movs.reduce((a,e)=>a+(parseFloat(e.litros)||0),0);
+    saidasH = hist.filter(r=>r.fazenda===faz && (r.data||'')>=ini);
+  }
+  const saidas = saidasH.reduce((a,r)=>a+(parseFloat(String(r.litros).replace(',','.'))||0),0);
+  return {saldo:base+entradas-saidas, base, contagem:!!cont, entradas, saidas, desde:ini};
 }
 function renderAlertaEstoque(){
   const el=document.getElementById('alerta-estoque'); if(!el) return;
@@ -901,19 +925,23 @@ function renderEstoque(){
     const s=saldoEstoque(f);
     if(!s) return `<div style="display:flex;justify-content:space-between;padding:7px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:13px;background:#fff"><b>${escHtml(f)}</b><span style="color:var(--tx3)">sem lançamentos</span></div>`;
     const baixo=s.saldo<ESTOQUE_MINIMO;
-    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid ${baixo?'#E53935':'var(--bd)'};border-radius:7px;margin-bottom:5px;font-size:13px;background:${baixo?'#FDECEA':'#fff'}"><span><b>${escHtml(f)}</b><br><span style="font-size:10px;color:var(--tx3)">desde ${s.desde.split('-').reverse().join('/')}: +${fmtL(s.entradas)} L / −${fmtL(s.saidas)} L</span>${linhaCusto(f,s)}</span><b style="font-size:16px;color:${baixo?'#C62828':'var(--verde)'}">${fmtL(s.saldo)} L${baixo?' ⚠️':''}</b></div>`;
+    return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border:1px solid ${baixo?'#E53935':'var(--bd)'};border-radius:7px;margin-bottom:5px;font-size:13px;background:${baixo?'#FDECEA':'#fff'}"><span><b>${escHtml(f)}</b><br><span style="font-size:10px;color:var(--tx3)">${s.contagem?`contagem ${s.desde.split('-').reverse().join('/')}: ${fmtL(s.base)} L`:`desde ${s.desde.split('-').reverse().join('/')}`}${s.entradas?` · +${fmtL(s.entradas)} L`:''} · −${fmtL(s.saidas)} L abastecidos</span>${linhaCusto(f,s)}</span><b style="font-size:16px;color:${baixo?'#C62828':'var(--verde)'}">${fmtL(s.saldo)} L${baixo?' ⚠️':''}</b></div>`;
   }).join('');
   const lista=[...ESTOQUE].sort((a,b)=>(b.data||'').localeCompare(a.data||'')||String(b.id).localeCompare(String(a.id))).slice(0,15);
-  const rot={entrada:'Entrada',inicial:'Saldo inicial',ajuste:'Ajuste'};
-  document.getElementById('estoque-lista').innerHTML = lista.length ? lista.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:12px;background:#fff"><span style="flex:1">${(e.data||'').split('-').reverse().join('/')} · ${escHtml(e.fazenda)}<br><span style="color:var(--tx3)">${rot[e.tipo]||'Entrada'}${e.nf?' · NF '+escHtml(e.nf):''}${e.fornecedor?' · '+escHtml(e.fornecedor):''}${e.responsavel?' · '+escHtml(e.responsavel):''}${e.obs?' · '+escHtml(e.obs):''}${numBR(e.valor)>0?`<br><b style="color:#8D6E00">${fmtR(numBR(e.valor))} · ${fmtR(numBR(e.valor)/numBR(e.litros))}/L</b>`:''}</span></span><b>${(parseFloat(e.litros)>0?'+':'')+fmtL(parseFloat(e.litros)||0)} L</b><button onclick="removerEstoque('${e.id}')" style="background:none;border:none;color:#e74c3c;font-size:16px;cursor:pointer">✕</button></div>`).join('') : '<p style="font-size:12px;color:var(--tx3)">Nenhum lançamento ainda. Comece com o “Saldo inicial” de cada fazenda.</p>';
+  const rot={entrada:'Entrada',inicial:'Contagem do tanque',ajuste:'Ajuste'};
+  document.getElementById('estoque-lista').innerHTML = lista.length ? lista.map(e=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:12px;background:#fff"><span style="flex:1">${(e.data||'').split('-').reverse().join('/')} · ${escHtml(e.fazenda)}<br><span style="color:var(--tx3)">${rot[e.tipo]||'Entrada'}${e.nf?' · NF '+escHtml(e.nf):''}${e.fornecedor?' · '+escHtml(e.fornecedor):''}${e.responsavel?' · '+escHtml(e.responsavel):''}${e.obs?' · '+escHtml(e.obs):''}${numBR(e.valor)>0?`<br><b style="color:#8D6E00">${fmtR(numBR(e.valor))} · ${fmtR(numBR(e.valor)/numBR(e.litros))}/L</b>`:''}</span></span><b>${e.tipo==='inicial'?'= ':(parseFloat(e.litros)>0?'+':'')}${fmtL(parseFloat(e.litros)||0)} L</b><button onclick="removerEstoque('${e.id}')" style="background:none;border:none;color:#e74c3c;font-size:16px;cursor:pointer">✕</button></div>`).join('') : '<p style="font-size:12px;color:var(--tx3)">Nenhum lançamento ainda. Comece com a “Contagem do tanque” de cada fazenda.</p>';
 }
 function adicionarEstoque(){
   const faz=document.getElementById('est-fazenda').value;
   const tipo=document.getElementById('est-tipo').value;
   const data=document.getElementById('est-data').value;
   let litros=parseFloat(String(document.getElementById('est-litros').value).replace(',','.'));
-  if(!faz||!data||isNaN(litros)||litros===0){ alert('Preencha fazenda, data e litros.'); return; }
-  if(tipo!=='ajuste' && litros<0){ alert('Para tirar litros use “Ajuste (+ ou −)”.'); return; }
+  if(!faz||!data||isNaN(litros)||(litros===0&&tipo!=='inicial')){ alert('Preencha fazenda, data e litros.'); return; }
+  if(tipo==='inicial'?litros<0:(tipo!=='ajuste' && litros<0)){ alert('Para tirar litros use “Ajuste (+ ou −)”.'); return; }
+  if(tipo==='inicial'){
+    const s=saldoEstoque(faz);
+    if(s && !confirm(`Contagem do tanque — ${faz}\n\nO app mostra hoje ${fmtL(s.saldo)} L.\nA partir de ${data.split('-').reverse().join('/')} o saldo passa a ser ${fmtL(litros)} L, menos os abastecimentos lançados depois desta contagem.\n\nConfirmar?`)) return;
+  }
   const e={id:'e'+Date.now(), fazenda:faz, tipo, data, litros,
     responsavel:document.getElementById('est-resp').value.trim(),
     obs:document.getElementById('est-obs').value.trim(), pend:true};
@@ -957,14 +985,14 @@ function calcularCustos(){
     const cf=compras.filter(e=>e.fazenda===f).sort((a,b)=>(a.data||'').localeCompare(b.data||''));
     let custo=cf.length?numBR(cf[0].valor)/numBR(cf[0].litros):precoGlobal;
     let qtd=0;
-    const ev=[...ESTOQUE.filter(e=>e.fazenda===f).map(e=>({d:e.data||'',k:0,e})),
-              ...hist.filter(r=>r.fazenda===f).map(r=>({d:r.data||'',k:1,r}))]
+    const ev=[...ESTOQUE.filter(e=>e.fazenda===f).map(e=>({d:momentoMov(e),k:0,e})),
+              ...hist.filter(r=>r.fazenda===f).map(r=>({d:momentoAbast(r),k:1,r}))]
       .sort((a,b)=>a.d.localeCompare(b.d)||a.k-b.k);
     ev.forEach(x=>{
       if(x.k===0){
         const l=numBR(x.e.litros), v=numBR(x.e.valor);
         if(x.e.tipo==='entrada'&&v>0&&l>0){ const q0=Math.max(qtd,0); custo=(custo==null||q0===0)?v/l:(q0*custo+v)/(q0+l); }
-        qtd+=l;
+        if(x.e.tipo==='inicial') qtd=l; else qtd+=l;
       }else{
         const l=numBR(x.r.litros);
         porId[chaveAbast(x.r)]=custo==null?null:l*custo;
